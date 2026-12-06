@@ -2,4 +2,30 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- NutriFit brand palette (matched to screenshots) -->
+    <!-- Header / toolbar: deep forest green -->
+    <color name="green_dark">#1F4D3A</color>
+    <!-- Buttons primary -->
+    <color name="green_medium">#3A7055</color>
+    <!-- Subtle accent -->
+    <color name="green_light">#4E8C6A</color>
+    <!-- Page background: slightly deeper mint so white card stands out -->
+    <color name="background_light">#E8EFEA</color>
+    <!-- Card / form surface: pure white, no tint -->
+    <color name="surface_white">#FFFFFF</color>
+    <!-- Primary text -->
+    <color name="text_dark">#1C2B24</color>
+    <!-- Secondary / label text -->
+    <color name="text_muted">#6B7C74</color>
+    <!-- Error -->
+    <color name="error_red">#B3261E</color>
+    <!-- Divider lines -->
+    <color name="divider">#D0DDD6</color>
+    <!-- Placeholder / hint -->
+    <color name="hint_text">#A0B5AC</color>
+    <!-- Outlined button fill -->
+    <color name="button_outlined_bg">#EBF2EC</color>
+    <!-- Logo circle background (cream) -->
+    <color name="logo_bg">#F0EAD8</color>
 </resources>

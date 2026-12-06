@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Green circle background -->
+    <path
+        android:pathData="M50,50m-50,0a50,50 0,1 1,100 0a50,50 0,1 1,-100 0"
+        android:fillColor="#A8C5B3" />
+
+    <!-- Person head -->
+    <path
+        android:pathData="M50,38 m-10,0 a10,10 0 1 1 20,0 a10,10 0 1 1 -20,0"
+        android:fillColor="#2B5240" />
+
+    <!-- Person body / shoulders -->
+    <path
+        android:pathData="M26,72 C26,58 74,58 74,72"
+        android:fillColor="#2B5240" />
+
+</vector>

@@ -1,19 +1,216 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <!-- LAYER 0 -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <View android:layout_width="match_parent" android:layout_height="220dp" android:background="#1F4D3A" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="#E8EFEA" />
+    </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- LAYER 1 — header: avatar + greeting -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="220dp"
+        android:orientation="vertical" android:gravity="center"
+        android:paddingTop="32dp" android:paddingBottom="48dp">
+
+        <FrameLayout android:layout_width="78dp" android:layout_height="78dp" android:layout_marginBottom="10dp">
+            <View android:layout_width="78dp" android:layout_height="78dp" android:background="@drawable/logo_circle" />
+            <ImageView android:layout_width="62dp" android:layout_height="62dp" android:layout_gravity="center"
+                android:src="@drawable/ic_avatar" android:contentDescription="Avatar" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/greetingText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Bonjour !" android:textSize="24sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <TextView android:id="@+id/homeSubtitleText"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Bienvenue sur NutriFit" android:textSize="12sp" android:textColor="#9ABFAE" android:layout_marginTop="3dp" />
+    </LinearLayout>
+
+    <!-- LAYER 2 — scrollable content -->
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:layout_marginTop="180dp" android:background="@android:color/transparent" android:overScrollMode="never">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingLeft="16dp" android:paddingRight="16dp" android:paddingBottom="40dp">
+
+            <!-- ======================================================
+                 BIG CARD: Calories du jour
+                 ====================================================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="28dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF" app:backgroundTint="#FFFFFF"
+                app:strokeWidth="0dp" android:layout_marginBottom="16dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="20dp" android:paddingRight="20dp"
+                    android:paddingTop="28dp" android:paddingBottom="24dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Calories du jour" android:textSize="18sp" android:textStyle="bold"
+                        android:textColor="#1F4D3A" android:layout_marginBottom="20dp" />
+
+                    <!-- Calorie ring placeholder + number -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="20dp">
+
+                        <!-- Circular placeholder -->
+                        <FrameLayout android:layout_width="90dp" android:layout_height="90dp" android:layout_marginRight="20dp">
+                            <View android:layout_width="90dp" android:layout_height="90dp"
+                                android:background="@drawable/progress_track"
+                                android:elevation="0dp" />
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                                android:gravity="center" android:orientation="vertical">
+                                <TextView android:id="@+id/caloriesConsumed"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="0" android:textSize="22sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="kcal" android:textSize="11sp" android:textColor="#6B8C7E" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                                    android:text="Objectif" android:textSize="12sp" android:textColor="#6B8C7E" />
+                                <TextView android:id="@+id/caloriesGoal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="2000 kcal" android:textSize="12sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+                                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                                    android:text="Restant" android:textSize="12sp" android:textColor="#6B8C7E" />
+                                <TextView android:id="@+id/caloriesRemaining" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="2000 kcal" android:textSize="12sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Macros row: 3 small tiles -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:weightSum="3">
+
+                        <!-- Glucides -->
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:gravity="center"
+                            android:background="@drawable/card_small_bg" android:padding="12dp"
+                            android:layout_marginRight="6dp">
+                            <TextView android:id="@+id/macroGlucidesValue"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0 g" android:textSize="16sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Glucides" android:textSize="11sp" android:textColor="#6B8C7E" android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <!-- Protéines -->
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:gravity="center"
+                            android:background="@drawable/card_small_bg" android:padding="12dp"
+                            android:layout_marginLeft="6dp" android:layout_marginRight="6dp">
+                            <TextView android:id="@+id/macroProteinesValue"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0 g" android:textSize="16sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Protéines" android:textSize="11sp" android:textColor="#6B8C7E" android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <!-- Lipides -->
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:gravity="center"
+                            android:background="@drawable/card_small_bg" android:padding="12dp"
+                            android:layout_marginLeft="6dp">
+                            <TextView android:id="@+id/macroLipidesValue"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0 g" android:textSize="16sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Lipides" android:textSize="11sp" android:textColor="#6B8C7E" android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ======================================================
+                 CARD: Eau
+                 ====================================================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF" app:backgroundTint="#FFFFFF"
+                app:strokeWidth="0dp" android:layout_marginBottom="16dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:text="💧 Hydratation" android:textSize="16sp" android:textStyle="bold" android:textColor="#1F4D3A" />
+                        <TextView android:id="@+id/waterText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 / 8 verres" android:textSize="13sp" android:textColor="#6B8C7E" />
+                    </LinearLayout>
+
+                    <!-- Progress bar (track + fill via clip) -->
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginBottom="14dp">
+                        <View android:layout_width="match_parent" android:layout_height="10dp" android:background="@drawable/progress_track" />
+                        <View android:id="@+id/waterProgress" android:layout_width="0dp" android:layout_height="10dp"
+                            android:background="@drawable/progress_fill" />
+                    </FrameLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center">
+                        <Button android:id="@+id/waterMinusButton"
+                            android:layout_width="44dp" android:layout_height="44dp"
+                            android:text="−" android:textSize="20sp" android:textStyle="bold"
+                            android:textColor="#FFFFFF" android:textAllCaps="false"
+                            style="@style/Widget.NutriFit.Button.Filled"
+                            android:layout_marginRight="16dp" android:padding="0dp" />
+                        <Button android:id="@+id/waterAddButton"
+                            android:layout_width="44dp" android:layout_height="44dp"
+                            android:text="+" android:textSize="20sp" android:textStyle="bold"
+                            android:textColor="#FFFFFF" android:textAllCaps="false"
+                            style="@style/Widget.NutriFit.Button.Filled"
+                            android:padding="0dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ======================================================
+                 CARD: Raccourcis
+                 ====================================================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF" app:backgroundTint="#FFFFFF"
+                app:strokeWidth="0dp" android:layout_marginBottom="16dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Accès rapide" android:textSize="16sp" android:textStyle="bold"
+                        android:textColor="#1F4D3A" android:layout_marginBottom="16dp" />
+
+                    <Button android:id="@+id/goToProfileButton" android:layout_width="match_parent" android:layout_height="52dp"
+                        android:text="Mon profil" android:textAllCaps="false" android:textSize="15sp"
+                        android:textStyle="bold" android:textColor="#FFFFFF"
+                        style="@style/Widget.NutriFit.Button.Filled" android:layout_marginBottom="12dp" />
+
+                    <Button android:id="@+id/goalInfoButton" android:layout_width="match_parent" android:layout_height="52dp"
+                        android:text="Mon objectif" android:textAllCaps="false" android:textSize="15sp"
+                        style="@style/Widget.NutriFit.Button.Outlined" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

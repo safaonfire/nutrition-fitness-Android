@@ -1,9 +1,94 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.NutritionFitness" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <style name="Base.Theme.NutritionFitness" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/green_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/green_medium</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSecondary">@color/green_medium</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/background_light</item>
+
+        <!-- Force surface to pure white — kills Material3 green tint overlay -->
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">#FFFFFF</item>
+
+        <item name="colorOnSurface">@color/text_dark</item>
+        <item name="colorError">@color/error_red</item>
+        <item name="android:statusBarColor">@color/green_dark</item>
+        <item name="android:navigationBarColor">@color/background_light</item>
+
+        <!-- CardView theme: pure white, no tint, no elevation overlay -->
+        <item name="materialCardViewStyle">@style/Widget.NutriFit.Card</item>
+
+        <!-- Material button style: filled green -->
+        <item name="materialButtonStyle">@style/Widget.NutriFit.Button.Filled</item>
+        <!-- TextInputLayout (for EditText underlines) -->
+        <item name="colorControlActivated">@color/green_dark</item>
+        <item name="colorControlNormal">@color/divider</item>
     </style>
 
     <style name="Theme.NutritionFitness" parent="Base.Theme.NutritionFitness" />
+
+    <!-- ===== Card — pure white, zero tint, soft shadow only ===== -->
+    <style name="Widget.NutriFit.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">#FFFFFF</item>
+        <item name="backgroundTint">#FFFFFF</item>
+        <!-- elevation 4dp → soft shadow (≈10% black, blur 16, offset 0,4) -->
+        <item name="cardElevation">4dp</item>
+        <item name="cardCornerRadius">28dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- ===== Buttons ===== -->
+    <!-- Primary: dark green pill -->
+    <style name="Widget.NutriFit.Button.Filled" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/green_dark</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="cornerRadius">50dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Secondary: light green fill, green border, pill -->
+    <style name="Widget.NutriFit.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/button_outlined_bg</item>
+        <item name="strokeColor">@color/green_medium</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/green_dark</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="cornerRadius">50dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Text link: no background, green text -->
+    <style name="Widget.NutriFit.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/green_dark</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- ===== Toolbar ===== -->
+    <style name="Widget.NutriFit.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/green_dark</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/hint_text</item>
+    </style>
+
+    <!-- ===== TextInputLayout ===== -->
+    <style name="Widget.NutriFit.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/green_medium</item>
+        <item name="hintTextColor">@color/green_dark</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
 </resources>

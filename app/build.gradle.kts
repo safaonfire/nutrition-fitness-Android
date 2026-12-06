@@ -45,9 +45,23 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
+    // Retrofit + Gson
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
+    // OkHttp cookie jar
     implementation("com.squareup.okhttp3:okhttp-urlconnection:4.12.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
+
+    // ViewModel + LiveData
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.9.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.0")
+
+    // Room — uses annotationProcessor (AGP 9 built-in Kotlin, no kapt/KSP needed)
+    implementation("androidx.room:room-runtime:2.7.1")
+    implementation("androidx.room:room-ktx:2.7.1")
+    annotationProcessor("androidx.room:room-compiler:2.7.1")
+
+    // Activity KTX (for viewModels() delegate)
+    implementation("androidx.activity:activity-ktx:1.10.1")
 }

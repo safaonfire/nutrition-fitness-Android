@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NutriFit logo: barbell + leaf, dark green on cream circle -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+
+    <!-- Cream circle background -->
+    <path
+        android:pathData="M40,40m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"
+        android:fillColor="#F0EAD8" />
+
+    <!-- Barbell bar (horizontal) -->
+    <path
+        android:pathData="M18,41 L62,41"
+        android:strokeColor="#2B5240"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+
+    <!-- Left weight plate outer -->
+    <path
+        android:pathData="M18,34 L18,48"
+        android:strokeColor="#2B5240"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+
+    <!-- Left weight plate inner gap -->
+    <path
+        android:pathData="M21,34 L21,48"
+        android:strokeColor="#F0EAD8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+
+    <!-- Right weight plate outer -->
+    <path
+        android:pathData="M62,34 L62,48"
+        android:strokeColor="#2B5240"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+
+    <!-- Right weight plate inner gap -->
+    <path
+        android:pathData="M59,34 L59,48"
+        android:strokeColor="#F0EAD8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+
+    <!-- Leaf on top-right of barbell -->
+    <!-- Leaf body -->
+    <path
+        android:pathData="M50,28 C54,22 62,24 60,32 C58,36 52,36 50,28Z"
+        android:fillColor="#2B5240" />
+    <!-- Leaf vein -->
+    <path
+        android:pathData="M50,28 L58,32"
+        android:strokeColor="#F0EAD8"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+    <!-- Leaf stem -->
+    <path
+        android:pathData="M50,28 L48,34"
+        android:strokeColor="#2B5240"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+
+</vector>

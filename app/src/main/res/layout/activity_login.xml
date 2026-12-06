@@ -1,3 +1,303 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F5F8F5">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="28dp" android:gravity="center_vertical"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nutrition &amp; Fitness" android:textSize="30sp" android:textStyle="bold" android:textColor="#194130" android:gravity="center" android:paddingBottom="8dp"/><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Welcome back. Sign in to manage your profile." android:textSize="15sp" android:textColor="#59665D" android:gravity="center" android:paddingBottom="28dp"/><EditText android:id="@+id/emailInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Email address" android:inputType="textEmailAddress" android:padding="14dp" android:backgroundTint="#39795A"/><EditText android:id="@+id/passwordInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Password" android:inputType="textPassword" android:padding="14dp" android:layout_marginTop="10dp" android:backgroundTint="#39795A"/><TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#B3261E" android:paddingTop="8dp" android:paddingBottom="8dp"/><Button android:id="@+id/loginButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sign in" android:textAllCaps="false"/><Button android:id="@+id/registerLink" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Create an account" android:textAllCaps="false"/><Button android:id="@+id/forgotLink" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Forgot password?" android:textAllCaps="false"/></LinearLayout></ScrollView>
+<!--
+    Stack architecture:
+      Layer 0 (bottom): full-screen LinearLayout  — green top, #EEF3F0 bottom
+      Layer 1 (top):    ScrollView with the card  — drawn above everything via FrameLayout z-order
+    The header is exactly 200dp tall.
+    The card top is at (200dp - 40dp) = 160dp from screen top, so it straddles both layers.
+    elevation="12dp" on the card draws the Material shadow above the green header.
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ============================================================
+         LAYER 0 — background: green header + light body
+         ============================================================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Dark green header — 220dp tall (extra 20dp for camera notch clearance) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="#1F4D3A" />
+
+        <!-- Light page background fills the rest -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#E8EFEA" />
+
+    </LinearLayout>
+
+    <!-- ============================================================
+         LAYER 1 — header content (logo, title, tagline)
+         Drawn above layer 0 background but below the card.
+         Height = 200dp, content centered inside.
+         ============================================================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingTop="32dp"
+        android:paddingBottom="48dp">
+
+        <!-- Cream circle + logo icon -->
+        <FrameLayout
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:layout_marginBottom="10dp">
+            <View
+                android:layout_width="78dp"
+                android:layout_height="78dp"
+                android:background="@drawable/logo_circle" />
+            <ImageView
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_logo_nutrifit"
+                android:contentDescription="NutriFit logo" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NutriFit"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:letterSpacing="0.02" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Votre coach nutrition &amp; fitness"
+            android:textSize="12sp"
+            android:textColor="#9ABFAE"
+            android:layout_marginTop="3dp" />
+
+    </LinearLayout>
+
+    <!-- card starts 40dp above bottom of 220dp header = 180dp from top -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="180dp"
+        android:background="@android:color/transparent"
+        android:fillViewport="false"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="40dp">
+
+            <!-- THE CARD
+                 cardElevation="4dp" → soft shadow (black ~10%, blur 16, offset 0,4)
+                 cardBackgroundColor + app:backgroundTint both forced to #FFFFFF
+                 to suppress Material3 surface tint which causes the gray tint -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:backgroundTint="#FFFFFF"
+                app:strokeWidth="0dp"
+                android:layout_marginBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:paddingTop="28dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- Title -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Connexion"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="#1F4D3A"
+                        android:layout_marginBottom="24dp" />
+
+                    <!-- Email label -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Adresse email"
+                        android:textSize="12sp"
+                        android:textColor="#6B8C7E"
+                        android:layout_marginBottom="6dp" />
+
+                    <EditText
+                        android:id="@+id/emailInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="exemple@mail.com"
+                        android:inputType="textEmailAddress"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:background="@drawable/input_bg"
+                        android:textSize="14sp"
+                        android:textColor="#1C2B24"
+                        android:textColorHint="#A0B5AC"
+                        android:layout_marginBottom="18dp" />
+
+                    <!-- Password label -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mot de passe"
+                        android:textSize="12sp"
+                        android:textColor="#6B8C7E"
+                        android:layout_marginBottom="6dp" />
+
+                    <!-- Password field with show/hide eye -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/passwordInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:hint="••••••••"
+                            android:inputType="textPassword"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="48dp"
+                            android:background="@drawable/input_bg"
+                            android:textSize="14sp"
+                            android:textColor="#1C2B24"
+                            android:textColorHint="#A0B5AC" />
+
+                        <ImageButton
+                            android:id="@+id/togglePassword"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="end|center_vertical"
+                            android:layout_marginEnd="4dp"
+                            android:src="@android:drawable/ic_menu_view"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="Afficher/masquer le mot de passe"
+                            android:tint="#6B8C7E" />
+
+                    </FrameLayout>
+
+                    <!-- Error / status -->
+                    <TextView
+                        android:id="@+id/statusText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#B3261E"
+                        android:textSize="12sp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="4dp" />
+
+                    <!-- Primary button -->
+                    <Button
+                        android:id="@+id/loginButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="Se connecter"
+                        android:textAllCaps="false"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        style="@style/Widget.NutriFit.Button.Filled"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="20dp" />
+
+                    <!-- Divider "ou" -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="18dp">
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"
+                            android:background="#D0DDD6" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="  ou  "
+                            android:textSize="12sp"
+                            android:textColor="#6B8C7E" />
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"
+                            android:background="#D0DDD6" />
+                    </LinearLayout>
+
+                    <!-- Google secondary button -->
+                    <Button
+                        android:id="@+id/registerLink"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="Continuer avec Google"
+                        android:textAllCaps="false"
+                        android:textSize="15sp"
+                        style="@style/Widget.NutriFit.Button.Outlined"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Forgot password — centered, bold, dark green -->
+                    <TextView
+                        android:id="@+id/forgotLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mot de passe oublié ?"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#1F4D3A"
+                        android:layout_gravity="center_horizontal"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Bottom signup line — 24dp above already set by card marginBottom -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pas encore de compte ? "
+                    android:textSize="13sp"
+                    android:textColor="#6B8C7E" />
+                <TextView
+                    android:id="@+id/signUpTextLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Créer un compte"
+                    android:textSize="13sp"
+                    android:textColor="#1F4D3A"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

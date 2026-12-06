@@ -5,11 +5,27 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
+import tn.rnu.isetr.nutritionfitness.data.NetworkResult
+import tn.rnu.isetr.nutritionfitness.data.local.AppDatabase
+import tn.rnu.isetr.nutritionfitness.data.remote.RetrofitClient
+import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
+import tn.rnu.isetr.nutritionfitness.ui.ViewModelFactory
+import tn.rnu.isetr.nutritionfitness.ui.auth.AuthViewModel
 
 class ResetPasswordActivity : AppCompatActivity() {
+
+    private val authViewModel: AuthViewModel by viewModels {
+        ViewModelFactory {
+            AuthViewModel(
+                AuthRepository(
+                    RetrofitClient.api,
+                    AppDatabase.getInstance(applicationContext).userDao()
+                )
+            )
+        }
+    }
 
     private lateinit var passwordInput: EditText
     private lateinit var confirmInput: EditText
@@ -29,70 +45,68 @@ class ResetPasswordActivity : AppCompatActivity() {
 
         if (token.isBlank()) {
             status.text = "Lien invalide. Redemandez un e-mail de réinitialisation."
+            status.setTextColor(getColor(R.color.error_red))
             findViewById<Button>(R.id.resetButton).isEnabled = false
         }
 
-        findViewById<Button>(R.id.resetButton).setOnClickListener {
-            val password = passwordInput.value()
-            val confirm  = confirmInput.value()
-
-            when {
-                password.isBlank() -> {
-                    status.text = "Veuillez saisir un nouveau mot de passe."
+        authViewModel.resetState.observe(this) { result ->
+            when (result) {
+                is NetworkResult.Loading -> {
+                    status.text = "Réinitialisation en cours…"
+                    status.setTextColor(getColor(R.color.text_muted))
                 }
-                password != confirm -> {
-                    status.text = "Les mots de passe ne correspondent pas."
+                is NetworkResult.Success -> {
+                    status.text = "Mot de passe réinitialisé avec succès !"
+                    status.setTextColor(getColor(R.color.green_dark))
+                    startActivity(
+                        Intent(this, MainActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                    finish()
                 }
-                password.length < 8 || password.length > 12 -> {
-                    status.text = "Le mot de passe doit contenir entre 8 et 12 caractères."
+                is NetworkResult.Error -> {
+                    val msg = result.message
+                    status.text = when {
+                        msg.contains("404") || msg.contains("invalide", true) ->
+                            "Ce lien est invalide ou a déjà été utilisé."
+                        msg.contains("410") || msg.contains("expiré", true) ->
+                            "Ce lien a expiré (15 min). Redemandez un e-mail."
+                        else -> "Échec : $msg"
+                    }
+                    status.setTextColor(getColor(R.color.error_red))
                 }
-                !password.any { it.isUpperCase() } -> {
-                    status.text = "Le mot de passe doit contenir au moins une majuscule."
-                }
-                !password.any { it.isLowerCase() } -> {
-                    status.text = "Le mot de passe doit contenir au moins une minuscule."
-                }
-                !password.any { it.isDigit() } -> {
-                    status.text = "Le mot de passe doit contenir au moins un chiffre."
-                }
-                !password.any { !it.isLetterOrDigit() } -> {
-                    status.text = "Le mot de passe doit contenir au moins un symbole."
-                }
-                else -> submitReset(password)
             }
+        }
+
+        findViewById<Button>(R.id.resetButton).setOnClickListener {
+            val password = passwordInput.text.toString()
+            val confirm  = confirmInput.text.toString()
+            validateAndReset(password, confirm)
         }
 
         findViewById<Button>(R.id.backButton).setOnClickListener { finish() }
     }
 
-    private fun submitReset(newPassword: String) {
-        status.text = "Réinitialisation en cours…"
-        lifecycleScope.launch {
-            try {
-                val response = RetrofitClient.api.resetPassword(
-                    ResetPasswordRequest(token, newPassword)
-                )
-                if (response.isSuccessful) {
-                    status.text = "Mot de passe réinitialisé avec succès !"
-                    // Return to login after a short moment
-                    startActivity(
-                        Intent(this@ResetPasswordActivity, MainActivity::class.java)
-                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                    finish()
-                } else {
-                    val msg = errorMessage(response.code(), response.errorBody()?.string())
-                    status.text = when {
-                        response.code() == 404 || msg.contains("invalide", ignoreCase = true) ->
-                            "Ce lien est invalide ou a déjà été utilisé."
-                        response.code() == 410 || msg.contains("expiré", ignoreCase = true) ->
-                            "Ce lien a expiré (15 min). Redemandez un e-mail."
-                        else -> "Échec : $msg"
-                    }
-                }
-            } catch (e: Exception) {
-                status.text = "Erreur de connexion : ${e.message ?: "serveur injoignable"}."
-            }
+    private fun validateAndReset(password: String, confirm: String) {
+        when {
+            password.isBlank() -> showError("Veuillez saisir un nouveau mot de passe.")
+            password != confirm -> showError("Les mots de passe ne correspondent pas.")
+            password.length < 8 || password.length > 12 ->
+                showError("Le mot de passe doit contenir entre 8 et 12 caractères.")
+            !password.any { it.isUpperCase() } ->
+                showError("Le mot de passe doit contenir au moins une majuscule.")
+            !password.any { it.isLowerCase() } ->
+                showError("Le mot de passe doit contenir au moins une minuscule.")
+            !password.any { it.isDigit() } ->
+                showError("Le mot de passe doit contenir au moins un chiffre.")
+            !password.any { !it.isLetterOrDigit() } ->
+                showError("Le mot de passe doit contenir au moins un symbole.")
+            else -> authViewModel.resetPassword(token, password)
         }
+    }
+
+    private fun showError(msg: String) {
+        status.text = msg
+        status.setTextColor(getColor(R.color.error_red))
     }
 }
