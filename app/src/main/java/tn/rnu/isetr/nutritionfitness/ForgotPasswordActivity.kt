@@ -42,6 +42,7 @@ class ForgotPasswordActivity : AppCompatActivity() {
                     status.setTextColor(0xFF2E7D32.toInt())
                     status.text = state.data
                     email.text.clear()
+                    emailError.applyError(null)
                     authViewModel.clearForgotPasswordState()
                 }
                 is Resource.Error -> {
@@ -54,12 +55,18 @@ class ForgotPasswordActivity : AppCompatActivity() {
         }
 
         sendButton.setOnClickListener {
+            val address = email.value()
+            if (address.isBlank()) {
+                status.setTextColor(0xFFB3261E.toInt())
+                status.text = "Veuillez saisir votre adresse e-mail."
+                return@setOnClickListener
+            }
             if (!email.validateNow(emailError, emailRule())) {
                 status.setTextColor(0xFFB3261E.toInt())
                 status.text = "Veuillez saisir une adresse e-mail valide."
                 return@setOnClickListener
             }
-            authViewModel.forgotPassword(email.value())
+            authViewModel.forgotPassword(address)
         }
 
         findViewById<Button>(R.id.backButton).setOnClickListener { finish() }
