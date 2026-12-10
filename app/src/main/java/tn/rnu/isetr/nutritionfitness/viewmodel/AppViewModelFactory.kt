@@ -7,6 +7,7 @@ import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.SeanceRepository
 
 /**
  * Factory centralisée injectant les Repositories respectifs dans chaque ViewModel.
@@ -16,7 +17,8 @@ class AppViewModelFactory(
     private val profileRepository: ProfileRepository,
     private val healthTrackingRepository: HealthTrackingRepository,
     private val nutritionPlanRepository: NutritionPlanRepository,
-    private val messagingRepository: MessagingRepository
+    private val messagingRepository: MessagingRepository,
+    private val seanceRepository: SeanceRepository
 ) : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
@@ -32,6 +34,8 @@ class AppViewModelFactory(
                 NutritionPlanViewModel(nutritionPlanRepository) as T
             modelClass.isAssignableFrom(MessagingViewModel::class.java) ->
                 MessagingViewModel(messagingRepository) as T
+            modelClass.isAssignableFrom(SeanceViewModel::class.java) ->
+                SeanceViewModel(seanceRepository) as T
             else -> throw IllegalArgumentException("ViewModel inconnu : ${modelClass.name}")
         }
     }

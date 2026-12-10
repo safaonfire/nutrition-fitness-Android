@@ -197,6 +197,44 @@
             android:background="#E0E0E0"
             android:layout_marginTop="4dp"/>
 
+        <!-- Mes Séances (assignées par le coach) -->
+        <LinearLayout
+            android:id="@+id/menuItemSeances"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_logo_nutrifit"
+                android:tint="#194130"
+                android:contentDescription="Mes séances"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Mes Séances"
+                android:textColor="#194130"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"/>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0"
+            android:layout_marginTop="4dp"/>
+
         <!-- Suivi & Bilan (Fonctionnalités métier avancées) -->
         <LinearLayout
             android:id="@+id/menuItemHealthTracking"

@@ -25,6 +25,7 @@ import tn.rnu.isetr.nutritionfitness.ui.ObjectifsFragment
 import tn.rnu.isetr.nutritionfitness.ui.PlanNutritionnelFragment
 import tn.rnu.isetr.nutritionfitness.ui.ProfilPersonnelFragment
 import tn.rnu.isetr.nutritionfitness.ui.ProfilPhysiqueFragment
+import tn.rnu.isetr.nutritionfitness.ui.SeancesFragment
 import tn.rnu.isetr.nutritionfitness.ui.WelcomeFragment
 import tn.rnu.isetr.nutritionfitness.viewmodel.AuthViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.MessagingViewModel
@@ -109,6 +110,10 @@ class HomeActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.menuItemNutritionPlan).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
             navigateToNutritionPlan()
+        }
+        findViewById<LinearLayout>(R.id.menuItemSeances).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToSeances()
         }
         findViewById<LinearLayout>(R.id.menuItemHealthTracking).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -221,6 +226,10 @@ class HomeActivity : AppCompatActivity() {
 
     fun navigateToNutritionPlan() {
         showFragment(PlanNutritionnelFragment())
+    }
+
+    fun navigateToSeances() {
+        showFragment(SeancesFragment())
     }
 
     fun navigateToHealthTracking() {

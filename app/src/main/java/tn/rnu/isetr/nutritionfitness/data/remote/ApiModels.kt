@@ -1,5 +1,7 @@
 package tn.rnu.isetr.nutritionfitness.data.remote
 
+import java.io.Serializable
+
 // ---------------------------------------------------------------------------
 // Requêtes API (contrats conservés avec le backend Spring Boot)
 // ---------------------------------------------------------------------------
@@ -175,3 +177,34 @@ data class ConversationResume(
     val dernierMessage: String? = null,
     val dateDernier: String? = null
 )
+
+// ---------------------------------------------------------------------------
+// Séances sportives (consultation client mobile — GET /api/clients/seances)
+// ---------------------------------------------------------------------------
+
+data class SeanceDto(
+    val id: Int = 0,
+    val nom: String = "",
+    val description: String? = null,
+    val dureeMinutes: Int? = null,
+    val dateCreation: String? = null,
+    val dateModification: String? = null,
+    val exercices: List<ExerciceDto> = emptyList()
+) : Serializable
+
+data class ExerciceDto(
+    val id: Int = 0,
+    val nom: String = "",
+    val niveau: String? = null,             // debutant | intermediaire | avance
+    val description: String? = null,
+    val musclesCibles: String? = null,
+    val positionDepart: String? = null,
+    val etapes: String? = null,
+    val series: Int? = null,
+    val repetitions: Int? = null,
+    val dureeSecondes: Int? = null,
+    val reposSecondes: Int? = null,
+    val dureeEstimeeMinutes: Int? = null,
+    val intensite: String? = null,          // faible | moderee | elevee
+    val photo: String? = null
+) : Serializable

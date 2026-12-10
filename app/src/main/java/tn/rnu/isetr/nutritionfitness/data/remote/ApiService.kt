@@ -53,6 +53,13 @@ interface ApiService {
     @GET("api/clients/plan")
     suspend fun getMonPlanNutritionnel(): Response<PlanNutritionnelResponse>
 
+    /**
+     * Récupère les séances sportives assignées au client connecté par son coach.
+     * Requiert le cookie de session JSESSIONID obtenu lors du login.
+     */
+    @GET("api/clients/seances")
+    suspend fun getMesSeances(): Response<List<SeanceDto>>
+
     // ── Messagerie Client ────────────────────────────────────────────────────
 
     @GET("api/client/professionnels")
