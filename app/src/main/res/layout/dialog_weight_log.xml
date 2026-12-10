@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Poids (kg)"
+        android:textSize="12sp"
+        android:textColor="#59665D"
+        android:paddingBottom="4dp"/>
+
+    <EditText
+        android:id="@+id/dlgWeightInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="ex: 72.5"
+        android:inputType="numberDecimal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/input_rounded"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/dlgWeightError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#B3261E"
+        android:textSize="12sp"
+        android:visibility="gone"
+        android:paddingTop="2dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date (JJ/MM/AAAA)"
+        android:textSize="12sp"
+        android:textColor="#59665D"
+        android:paddingTop="10dp"
+        android:paddingBottom="4dp"/>
+
+    <EditText
+        android:id="@+id/dlgDateInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="JJ/MM/AAAA"
+        android:inputType="datetime"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/input_rounded"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/dlgDateError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#B3261E"
+        android:textSize="12sp"
+        android:visibility="gone"
+        android:paddingTop="2dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Note (optionnelle)"
+        android:textSize="12sp"
+        android:textColor="#59665D"
+        android:paddingTop="10dp"
+        android:paddingBottom="4dp"/>
+
+    <EditText
+        android:id="@+id/dlgNoteInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="ex: À jeun le matin"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/input_rounded"
+        android:textSize="14sp"/>
+</LinearLayout>

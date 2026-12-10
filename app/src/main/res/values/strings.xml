@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">NutritionFitness</string>
+    <string name="drawer_open">Ouvrir le menu</string>
+    <string name="drawer_close">Fermer le menu</string>
+    <string name="google_web_client_id">850298615839-esguqpvj418qutfo66ues15ri9tej6be.apps.googleusercontent.com</string>
+</resources>

@@ -1,0 +1,34 @@
+package tn.rnu.isetr.nutritionfitness.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
+
+/**
+ * Factory centralisée injectant les Repositories respectifs dans chaque ViewModel.
+ */
+class AppViewModelFactory(
+    private val authRepository: AuthRepository,
+    private val profileRepository: ProfileRepository,
+    private val healthTrackingRepository: HealthTrackingRepository,
+    private val nutritionPlanRepository: NutritionPlanRepository
+) : ViewModelProvider.Factory {
+
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return when {
+            modelClass.isAssignableFrom(AuthViewModel::class.java) ->
+                AuthViewModel(authRepository) as T
+            modelClass.isAssignableFrom(ProfileViewModel::class.java) ->
+                ProfileViewModel(profileRepository) as T
+            modelClass.isAssignableFrom(HealthViewModel::class.java) ->
+                HealthViewModel(profileRepository, healthTrackingRepository) as T
+            modelClass.isAssignableFrom(NutritionPlanViewModel::class.java) ->
+                NutritionPlanViewModel(nutritionPlanRepository) as T
+            else -> throw IllegalArgumentException("ViewModel inconnu : ${modelClass.name}")
+        }
+    }
+}

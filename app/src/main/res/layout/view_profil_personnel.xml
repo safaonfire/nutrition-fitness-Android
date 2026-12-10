@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F7F2">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Profil personnel" android:textSize="22sp" android:textStyle="bold"
+            android:textColor="#194130" android:paddingBottom="16dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Nom" android:textSize="12sp" android:textColor="#59665D" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/ppNomInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="Nom de famille" android:inputType="textPersonName"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/ppNomError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Prénom" android:textSize="12sp" android:textColor="#59665D"
+            android:paddingTop="10dp" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/ppPrenomInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="Prénom" android:inputType="textPersonName"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/ppPrenomError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Email (non modifiable)" android:textSize="12sp" android:textColor="#59665D"
+            android:paddingTop="10dp" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/ppEmailInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="Email" android:inputType="textEmailAddress"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/ppEmailError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Téléphone" android:textSize="12sp" android:textColor="#59665D"
+            android:paddingTop="10dp" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/ppPhoneInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="8 chiffres" android:inputType="phone"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/ppPhoneError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:id="@+id/ppStatusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="13sp"
+            android:visibility="gone" android:paddingTop="6dp"/>
+
+        <Button android:id="@+id/ppConfirmButton" android:layout_width="match_parent"
+            android:layout_height="52dp" android:text="Confirmer"
+            android:textAllCaps="false" android:textSize="15sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:backgroundTint="#39795A"
+            android:layout_marginTop="20dp"/>
+    </LinearLayout>
+</ScrollView>

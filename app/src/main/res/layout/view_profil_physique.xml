@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F7F2">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Profil physique" android:textSize="22sp" android:textStyle="bold"
+            android:textColor="#194130" android:paddingBottom="16dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Date de naissance" android:textSize="12sp" android:textColor="#59665D" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/phAgeInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="JJ/MM/AAAA (ex: 15/04/1998)"
+            android:inputType="datetime"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/phAgeError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Poids (kg)" android:textSize="12sp" android:textColor="#59665D"
+            android:paddingTop="10dp" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/phPoidsInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="ex: 70.5" android:inputType="numberDecimal"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/phPoidsError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Taille (mètres)" android:textSize="12sp" android:textColor="#59665D"
+            android:paddingTop="10dp" android:paddingBottom="4dp"/>
+        <EditText android:id="@+id/phTailleInput" android:layout_width="match_parent"
+            android:layout_height="52dp" android:hint="ex: 1.75" android:inputType="numberDecimal"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"/>
+        <TextView android:id="@+id/phTailleError" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#B3261E"
+            android:textSize="12sp" android:visibility="gone" android:paddingTop="2dp" android:paddingBottom="6dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Sexe" android:textSize="12sp" android:textColor="#59665D"
+            android:paddingTop="10dp" android:paddingBottom="4dp"/>
+        <Spinner android:id="@+id/phSexeSpinner" android:layout_width="match_parent"
+            android:layout_height="52dp"/>
+
+        <TextView android:id="@+id/phStatusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="13sp"
+            android:visibility="gone" android:paddingTop="6dp"/>
+
+        <Button android:id="@+id/phConfirmButton" android:layout_width="match_parent"
+            android:layout_height="52dp" android:text="Confirmer"
+            android:textAllCaps="false" android:textSize="15sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:backgroundTint="#39795A"
+            android:layout_marginTop="20dp"/>
+    </LinearLayout>
+</ScrollView>

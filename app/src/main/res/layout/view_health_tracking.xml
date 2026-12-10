@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F7F2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Suivi &amp; Bilan Nutritionnel"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#194130"
+            android:paddingBottom="12dp"/>
+
+        <!-- Carte 1 : Calculs Métier (IMC, BMR, TDEE, Macros) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_white_rounded"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Analyse Corporelle &amp; Calorique"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#194130"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/htMissingProfileText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Complétez votre profil physique (poids, taille, date de naissance) pour afficher vos calculs personnalisés."
+                android:textSize="13sp"
+                android:textColor="#59665D"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:id="@+id/htMetricsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingBottom="4dp">
+                    <TextView
+                        android:id="@+id/htBmiValue"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="IMC : --"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#194130"/>
+                    <TextView
+                        android:id="@+id/htBmiCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="13sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/htBmiAdvice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:textColor="#59665D"
+                    android:paddingBottom="8dp"/>
+
+                <TextView
+                    android:id="@+id/htIdealWeightText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Fourchette poids idéal : --"
+                    android:textSize="13sp"
+                    android:textColor="#194130"
+                    android:paddingBottom="6dp"/>
+
+                <TextView
+                    android:id="@+id/htCaloriePlanText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="BMR / TDEE / Objectif : --"
+                    android:textSize="13sp"
+                    android:textColor="#194130"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/htMacrosText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Macros : --"
+                    android:textSize="13sp"
+                    android:textColor="#39795A"
+                    android:textStyle="bold"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/htWaterText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Hydratation recommandée : --"
+                    android:textSize="13sp"
+                    android:textColor="#59665D"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Carte 2 : Suivi du Poids (CRUD Room + Graphique + Filtres) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_white_rounded"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Journal de Poids"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#194130"/>
+
+                <Button
+                    android:id="@+id/htAddWeightBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="+ Pesée"
+                    android:textAllCaps="false"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#39795A"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/htDeltaText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ajoutez au moins 2 pesées pour suivre votre évolution."
+                android:textSize="12sp"
+                android:textColor="#59665D"
+                android:paddingBottom="8dp"/>
+
+            <tn.rnu.isetr.nutritionfitness.ui.WeightChartView
+                android:id="@+id/htWeightChart"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Filtres période -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="8dp">
+
+                <Button
+                    android:id="@+id/htFilterAllBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:text="Tout"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:layout_marginEnd="6dp"/>
+
+                <Button
+                    android:id="@+id/htFilter7dBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:text="7 jours"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:layout_marginEnd="6dp"/>
+
+                <Button
+                    android:id="@+id/htFilter30dBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:text="30 jours"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/htWeightSearchInput"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Rechercher par note, date ou poids..."
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:background="@drawable/input_rounded"
+                android:textSize="13sp"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:id="@+id/htEmptyLogsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aucune pesée enregistrée pour ces critères."
+                android:textSize="13sp"
+                android:textColor="#59665D"
+                android:gravity="center"
+                android:padding="12dp"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:id="@+id/htWeightLogsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+
+        <!-- Carte 3 : Conseils personnalisés filtrables -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_white_rounded"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Conseils Nutrition &amp; Fitness"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#194130"
+                android:paddingBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/htTipCategorySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/htTipSearchInput"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Filtrer les conseils (ex: protéines, cardio)..."
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:background="@drawable/input_rounded"
+                android:textSize="13sp"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:id="@+id/htTipsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
