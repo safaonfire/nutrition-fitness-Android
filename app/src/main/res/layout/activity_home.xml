@@ -234,6 +234,58 @@
             android:background="#E0E0E0"
             android:layout_marginTop="4dp"/>
 
+        <!-- Messagerie Client <-> Professionnel -->
+        <LinearLayout
+            android:id="@+id/menuItemMessages"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_chat"
+                app:tint="#194130"
+                android:contentDescription="Messagerie"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Messagerie"
+                android:textColor="#194130"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"/>
+
+            <TextView
+                android:id="@+id/drawerUnreadBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:minWidth="20dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_badge_unread"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0"
+            android:layout_marginTop="4dp"/>
+
         <!-- Logout -->
         <LinearLayout
             android:id="@+id/menuItemLogout"

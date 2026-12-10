@@ -23,6 +23,8 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import retrofit2.Response
+import tn.rnu.isetr.nutritionfitness.data.local.MessagingContactsSource
+import tn.rnu.isetr.nutritionfitness.data.local.SavedProContact
 import tn.rnu.isetr.nutritionfitness.data.local.SessionStore
 import tn.rnu.isetr.nutritionfitness.data.local.UserDao
 import tn.rnu.isetr.nutritionfitness.data.local.UserEntity
@@ -32,19 +34,27 @@ import tn.rnu.isetr.nutritionfitness.data.remote.ApiMessageResponse
 import tn.rnu.isetr.nutritionfitness.data.remote.ApiService
 import tn.rnu.isetr.nutritionfitness.data.remote.AuthResponse
 import tn.rnu.isetr.nutritionfitness.data.remote.DeleteAccountRequest
+import tn.rnu.isetr.nutritionfitness.data.remote.EnvoyerMessageRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.ForgotPasswordRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.GoogleLoginRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.LoginRequest
+import tn.rnu.isetr.nutritionfitness.data.remote.MessageDto
+import tn.rnu.isetr.nutritionfitness.data.remote.NonLusResponse
+import tn.rnu.isetr.nutritionfitness.data.remote.NutritionnisteDto
+import tn.rnu.isetr.nutritionfitness.data.remote.PlanNutritionnelResponse
+import tn.rnu.isetr.nutritionfitness.data.remote.ProfessionnelDto
 import tn.rnu.isetr.nutritionfitness.data.remote.ProfileRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.RegisterRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.ResetPasswordRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.UserProfileResponse
 import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
 import tn.rnu.isetr.nutritionfitness.model.Resource
 import tn.rnu.isetr.nutritionfitness.viewmodel.AuthViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.HealthViewModel
+import tn.rnu.isetr.nutritionfitness.viewmodel.MessagingViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.ProfileViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.WeightPeriodFilter
 import java.io.IOException
@@ -108,6 +118,31 @@ class RepositoryAndViewModelTest {
         var logoutHandler: suspend () -> Response<ApiMessageResponse> = {
             Response.success(ApiMessageResponse("OK"))
         }
+        var planHandler: suspend () -> Response<PlanNutritionnelResponse> = {
+            Response.success(PlanNutritionnelResponse())
+        }
+        var prosHandler: suspend () -> Response<List<ProfessionnelDto>> = {
+            Response.error(404, "{}".toResponseBody("application/json".toMediaType()))
+        }
+        var conversationHandler: suspend (Int) -> Response<List<MessageDto>> = {
+            Response.success(emptyList())
+        }
+        var sendMessageHandler: suspend (Int, EnvoyerMessageRequest) -> Response<MessageDto> = { proId, req ->
+            Response.success(
+                MessageDto(
+                    id = 99,
+                    expediteur = "CLIENT",
+                    contenu = req.contenu,
+                    dateEnvoi = "2026-12-10T20:55:00",
+                    lu = false,
+                    proId = proId,
+                    clientId = 7
+                )
+            )
+        }
+        var nonLusHandler: suspend (Int) -> Response<NonLusResponse> = {
+            Response.success(NonLusResponse(0))
+        }
 
         override suspend fun register(request: RegisterRequest) = Response.success(AuthResponse(message = "Created"))
         override suspend fun login(request: LoginRequest) = loginHandler(request)
@@ -120,6 +155,12 @@ class RepositoryAndViewModelTest {
         override suspend fun resetPassword(request: ResetPasswordRequest) = Response.success(ApiMessageResponse("Done"))
         override suspend fun deleteAccount() = Response.success(ApiMessageResponse("Deleted"))
         override suspend fun deleteAccountWithPassword(request: DeleteAccountRequest) = Response.success(ApiMessageResponse("Deleted"))
+        override suspend fun getMonPlanNutritionnel() = planHandler()
+        override suspend fun getMesProfessionnels() = prosHandler()
+        override suspend fun getConversation(proId: Int) = conversationHandler(proId)
+        override suspend fun envoyerMessage(proId: Int, request: EnvoyerMessageRequest) = sendMessageHandler(proId, request)
+        override suspend fun getNonLus(proId: Int) = nonLusHandler(proId)
+        override suspend fun marquerLus(proId: Int) = Response.success(ApiMessageResponse("OK"))
     }
 
     private lateinit var api: FakeApiService
@@ -262,5 +303,96 @@ class RepositoryAndViewModelTest {
         healthVm.deleteWeightLog(item)
         advanceUntilIdle()
         assertEquals(0, healthVm.filteredWeightLogs.value?.size)
+    }
+
+    private class FakeContactsSource : MessagingContactsSource {
+        private val items = mutableListOf<SavedProContact>()
+        override fun getContacts(): List<SavedProContact> = items.toList()
+        override fun saveContact(contact: SavedProContact) {
+            items.removeAll { it.proId == contact.proId }
+            items.add(contact)
+        }
+        override fun removeContact(proId: Int) {
+            items.removeAll { it.proId == proId }
+        }
+    }
+
+    @Test
+    fun messagingRepository_loadConversations_discoversNutritionistAndUnread() = runTest {
+        val contacts = FakeContactsSource()
+        contacts.saveContact(SavedProContact(proId = 5, proNom = "Coach Mariem", proType = "coach"))
+        api.planHandler = {
+            Response.success(
+                PlanNutritionnelResponse(
+                    id = 10,
+                    nutritionniste = NutritionnisteDto(id = 3, nom = "Ben Ahmed", prenom = "Dr.")
+                )
+            )
+        }
+        api.nonLusHandler = { proId ->
+            Response.success(NonLusResponse(if (proId == 3) 2 else 0))
+        }
+        api.conversationHandler = { proId ->
+            if (proId == 3) {
+                Response.success(
+                    listOf(
+                        MessageDto(id = 1, expediteur = "PRO", contenu = "Bonjour !", dateEnvoi = "2026-12-10T09:00:00", lu = false, proId = 3, clientId = 7)
+                    )
+                )
+            } else {
+                Response.success(emptyList())
+            }
+        }
+
+        val repo = MessagingRepository(api, contacts)
+        val result = repo.loadConversations()
+
+        assertTrue(result is Resource.Success)
+        val list = (result as Resource.Success).data
+        assertEquals(2, list.size)
+        assertEquals(3, list[0].proId)
+        assertEquals("Dr. Ben Ahmed", list[0].proNom)
+        assertEquals(2, list[0].nonLus)
+        assertEquals("Bonjour !", list[0].dernierMessage)
+    }
+
+    @Test
+    fun messagingRepository_sendMessage_validatesBlankAndMaxLength() = runTest {
+        val repo = MessagingRepository(api, FakeContactsSource())
+
+        val emptyRes = repo.sendMessage(3, "   ")
+        assertTrue(emptyRes is Resource.Error)
+
+        val tooLongRes = repo.sendMessage(3, "a".repeat(2001))
+        assertTrue(tooLongRes is Resource.Error)
+
+        val okRes = repo.sendMessage(3, "Merci docteur !")
+        assertTrue(okRes is Resource.Success)
+        assertEquals("Merci docteur !", (okRes as Resource.Success).data.contenu)
+    }
+
+    @Test
+    fun messagingViewModel_loadAndSend_updatesLiveDataAndAppendsMessage() = runTest {
+        api.conversationHandler = {
+            Response.success(
+                listOf(
+                    MessageDto(id = 1, expediteur = "PRO", contenu = "Bonjour", dateEnvoi = "2026-12-10T09:00:00", lu = true, proId = 3, clientId = 7)
+                )
+            )
+        }
+        val vm = MessagingViewModel(MessagingRepository(api, FakeContactsSource()))
+        vm.messagesState.observeForever {}
+        vm.sendState.observeForever {}
+
+        vm.loadConversation(3, silent = false)
+        advanceUntilIdle()
+        assertEquals(1, (vm.messagesState.value as? Resource.Success)?.data?.size)
+
+        vm.sendMessage(3, "Bien reçu !")
+        advanceUntilIdle()
+        val messages = (vm.messagesState.value as? Resource.Success)?.data
+        assertEquals(2, messages?.size)
+        assertEquals("CLIENT", messages?.last()?.expediteur)
+        assertEquals("Bien reçu !", messages?.last()?.contenu)
     }
 }

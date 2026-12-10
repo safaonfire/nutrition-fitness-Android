@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Identifiant du professionnel (ID)"
+        android:textSize="12sp"
+        android:textColor="#59665D"
+        android:paddingBottom="4dp"/>
+    <EditText
+        android:id="@+id/dialogProIdInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ex : 3"
+        android:inputType="number"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/input_rounded"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nom du professionnel (optionnel)"
+        android:textSize="12sp"
+        android:textColor="#59665D"
+        android:paddingBottom="4dp"/>
+    <EditText
+        android:id="@+id/dialogProNameInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ex : Dr. Ben Ahmed"
+        android:inputType="textPersonName"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/input_rounded"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Spécialité"
+        android:textSize="12sp"
+        android:textColor="#59665D"
+        android:paddingBottom="4dp"/>
+    <Spinner
+        android:id="@+id/dialogProTypeSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@drawable/input_rounded"/>
+
+</LinearLayout>

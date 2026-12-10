@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
 
@@ -14,7 +15,8 @@ class AppViewModelFactory(
     private val authRepository: AuthRepository,
     private val profileRepository: ProfileRepository,
     private val healthTrackingRepository: HealthTrackingRepository,
-    private val nutritionPlanRepository: NutritionPlanRepository
+    private val nutritionPlanRepository: NutritionPlanRepository,
+    private val messagingRepository: MessagingRepository
 ) : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
@@ -28,6 +30,8 @@ class AppViewModelFactory(
                 HealthViewModel(profileRepository, healthTrackingRepository) as T
             modelClass.isAssignableFrom(NutritionPlanViewModel::class.java) ->
                 NutritionPlanViewModel(nutritionPlanRepository) as T
+            modelClass.isAssignableFrom(MessagingViewModel::class.java) ->
+                MessagingViewModel(messagingRepository) as T
             else -> throw IllegalArgumentException("ViewModel inconnu : ${modelClass.name}")
         }
     }

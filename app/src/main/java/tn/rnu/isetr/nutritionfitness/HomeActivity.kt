@@ -4,6 +4,7 @@ import android.animation.ObjectAnimator
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -18,6 +19,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import tn.rnu.isetr.nutritionfitness.model.Resource
+import tn.rnu.isetr.nutritionfitness.ui.ConversationsFragment
 import tn.rnu.isetr.nutritionfitness.ui.HealthTrackingFragment
 import tn.rnu.isetr.nutritionfitness.ui.ObjectifsFragment
 import tn.rnu.isetr.nutritionfitness.ui.PlanNutritionnelFragment
@@ -25,6 +27,7 @@ import tn.rnu.isetr.nutritionfitness.ui.ProfilPersonnelFragment
 import tn.rnu.isetr.nutritionfitness.ui.ProfilPhysiqueFragment
 import tn.rnu.isetr.nutritionfitness.ui.WelcomeFragment
 import tn.rnu.isetr.nutritionfitness.viewmodel.AuthViewModel
+import tn.rnu.isetr.nutritionfitness.viewmodel.MessagingViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.ProfileViewModel
 
 class HomeActivity : AppCompatActivity() {
@@ -34,11 +37,16 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var subMenuProfil: LinearLayout
     private lateinit var arrowProfil: ImageView
     private lateinit var drawerUserName: TextView
+    private lateinit var drawerUnreadBadge: TextView
+    private var toolbarChatBadge: TextView? = null
 
     private val authViewModel: AuthViewModel by viewModels {
         (application as NutriFitApplication).viewModelFactory
     }
     private val profileViewModel: ProfileViewModel by viewModels {
+        (application as NutriFitApplication).viewModelFactory
+    }
+    private val messagingViewModel: MessagingViewModel by viewModels {
         (application as NutriFitApplication).viewModelFactory
     }
 
@@ -53,11 +61,12 @@ class HomeActivity : AppCompatActivity() {
         setSupportActionBar(toolbar)
         supportActionBar?.title = "Nutrition & Fitness"
 
-        drawerLayout   = findViewById(R.id.drawerLayout)
-        subMenuProfil  = findViewById(R.id.subMenuProfil)
-        arrowProfil    = findViewById(R.id.arrowProfil)
-        drawerUserName = findViewById(R.id.drawerUserName)
-        drawerPanel    = findViewById(R.id.drawerPanel)
+        drawerLayout      = findViewById(R.id.drawerLayout)
+        subMenuProfil     = findViewById(R.id.subMenuProfil)
+        arrowProfil       = findViewById(R.id.arrowProfil)
+        drawerUserName    = findViewById(R.id.drawerUserName)
+        drawerPanel       = findViewById(R.id.drawerPanel)
+        drawerUnreadBadge = findViewById(R.id.drawerUnreadBadge)
 
         val toggle = ActionBarDrawerToggle(
             this, drawerLayout, toolbar,
@@ -105,6 +114,10 @@ class HomeActivity : AppCompatActivity() {
             drawerLayout.closeDrawer(GravityCompat.START)
             navigateToHealthTracking()
         }
+        findViewById<LinearLayout>(R.id.menuItemMessages).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToMessages()
+        }
         findViewById<LinearLayout>(R.id.menuItemLogout).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
             authViewModel.logout()
@@ -128,6 +141,23 @@ class HomeActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             showFragment(WelcomeFragment())
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        messagingViewModel.refreshUnreadBadge()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_home_toolbar, menu)
+        val item = menu.findItem(R.id.action_messages)
+        val actionView = item?.actionView
+        toolbarChatBadge = actionView?.findViewById(R.id.toolbarChatBadge)
+        actionView?.setOnClickListener {
+            navigateToMessages()
+        }
+        updateUnreadBadges(messagingViewModel.totalUnreadCount.value ?: 0)
+        return true
     }
 
     private fun observeViewModels() {
@@ -167,6 +197,22 @@ class HomeActivity : AppCompatActivity() {
                 navigateToLogin()
             }
         }
+
+        messagingViewModel.totalUnreadCount.observe(this) { count ->
+            updateUnreadBadges(count ?: 0)
+        }
+    }
+
+    private fun updateUnreadBadges(count: Int) {
+        val label = if (count > 99) "99+" else count.toString()
+        listOfNotNull(toolbarChatBadge, drawerUnreadBadge).forEach { badge ->
+            if (count > 0) {
+                badge.visibility = View.VISIBLE
+                badge.text = label
+            } else {
+                badge.visibility = View.GONE
+            }
+        }
     }
 
     fun navigateToWelcome() {
@@ -179,6 +225,10 @@ class HomeActivity : AppCompatActivity() {
 
     fun navigateToHealthTracking() {
         showFragment(HealthTrackingFragment())
+    }
+
+    fun navigateToMessages() {
+        showFragment(ConversationsFragment())
     }
 
     private fun showFragment(fragment: Fragment) {

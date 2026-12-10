@@ -134,3 +134,44 @@ data class PlatAlimentDto(
     val glucides: Double = 0.0,
     val lipides: Double = 0.0
 )
+
+// ---------------------------------------------------------------------------
+// Messagerie Client <-> Professionnel
+// ---------------------------------------------------------------------------
+
+data class MessageDto(
+    val id: Int = 0,
+    val expediteur: String = "",            // "PRO" ou "CLIENT"
+    val contenu: String = "",
+    val dateEnvoi: String = "",             // ISO-8601 : "2026-11-13T14:22:00"
+    val lu: Boolean = false,
+    val proId: Int = 0,
+    val clientId: Int = 0
+)
+
+data class EnvoyerMessageRequest(
+    val contenu: String
+)
+
+data class NonLusResponse(
+    val nonLus: Int = 0
+)
+
+data class ProfessionnelDto(
+    val id: Int? = null,
+    val proId: Int? = null,
+    val nom: String? = null,
+    val prenom: String? = null,
+    val type: String? = null,
+    val role: String? = null,
+    val specialite: String? = null
+)
+
+data class ConversationResume(
+    val proId: Int,
+    val proNom: String,
+    val proType: String,                    // "nutritionniste" ou "coach"
+    val nonLus: Int = 0,
+    val dernierMessage: String? = null,
+    val dateDernier: String? = null
+)

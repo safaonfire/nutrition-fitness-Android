@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F7F2">
+
+    <!-- En-tête -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mes conversations"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#194130"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Échangez avec votre nutritionniste et votre coach"
+                android:textSize="12sp"
+                android:textColor="#59665D"
+                android:paddingTop="2dp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/convAddProButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="+ Ajouter"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#39795A"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"/>
+    </LinearLayout>
+
+    <!-- État chargement -->
+    <LinearLayout
+        android:id="@+id/convLoadingState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chargement des conversations…"
+            android:textSize="13sp"
+            android:textColor="#59665D"
+            android:paddingTop="10dp"/>
+    </LinearLayout>
+
+    <!-- État erreur -->
+    <LinearLayout
+        android:id="@+id/convErrorState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/convErrorText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#B3261E"
+            android:textSize="14sp"
+            android:paddingBottom="12dp"/>
+        <Button
+            android:id="@+id/convRetryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Réessayer"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#39795A"/>
+    </LinearLayout>
+
+    <!-- Liste / État vide -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/convSwipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/convRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp"/>
+
+            <LinearLayout
+                android:id="@+id/convEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💬"
+                    android:textSize="40sp"
+                    android:paddingBottom="8dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Aucune conversation active"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#194130"
+                    android:paddingBottom="6dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Ajoutez votre nutritionniste ou votre coach via son identifiant pour démarrer une discussion."
+                    android:textSize="13sp"
+                    android:textColor="#59665D"
+                    android:paddingBottom="16dp"/>
+                <Button
+                    android:id="@+id/convEmptyAddBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:text="+ Ajouter un professionnel"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#39795A"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"/>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</LinearLayout>

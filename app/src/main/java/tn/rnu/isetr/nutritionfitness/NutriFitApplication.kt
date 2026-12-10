@@ -2,10 +2,12 @@ package tn.rnu.isetr.nutritionfitness
 
 import android.app.Application
 import tn.rnu.isetr.nutritionfitness.data.local.AppDatabase
+import tn.rnu.isetr.nutritionfitness.data.local.MessagingContactsStore
 import tn.rnu.isetr.nutritionfitness.data.local.SessionPreferences
 import tn.rnu.isetr.nutritionfitness.data.remote.RetrofitClient
 import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
 import tn.rnu.isetr.nutritionfitness.viewmodel.AppViewModelFactory
@@ -42,12 +44,24 @@ class NutriFitApplication : Application() {
         )
     }
 
+    val messagingContactsStore: MessagingContactsStore by lazy {
+        MessagingContactsStore(this, sessionPreferences)
+    }
+
+    val messagingRepository: MessagingRepository by lazy {
+        MessagingRepository(
+            api = RetrofitClient.api,
+            contactsStore = messagingContactsStore
+        )
+    }
+
     val viewModelFactory: AppViewModelFactory by lazy {
         AppViewModelFactory(
             authRepository = authRepository,
             profileRepository = profileRepository,
             healthTrackingRepository = healthTrackingRepository,
-            nutritionPlanRepository = nutritionPlanRepository
+            nutritionPlanRepository = nutritionPlanRepository,
+            messagingRepository = messagingRepository
         )
     }
 
