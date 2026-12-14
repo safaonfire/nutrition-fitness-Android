@@ -54,6 +54,7 @@ object RetrofitClient {
     }
 
     private val gson = GsonBuilder()
+        .disableHtmlEscaping()
         .registerTypeAdapter(Double::class.javaObjectType, lenientDoubleDeserializer)
         .registerTypeAdapter(Int::class.javaObjectType, lenientIntDeserializer)
         .create()
@@ -61,14 +62,31 @@ object RetrofitClient {
     private val authHeaderInterceptor = Interceptor { chain ->
         val original = chain.request()
         val token = if (::sessionPreferences.isInitialized) sessionPreferences.getToken() else ""
-        val request = if (token.isNotBlank() && token != COOKIE_SESSION_MARKER) {
-            original.newBuilder()
-                .header("Authorization", "Bearer $token")
-                .build()
-        } else {
-            original
+        val requestBuilder = original.newBuilder()
+            .header("Accept", "application/json; charset=utf-8")
+            .header("Accept-Charset", "utf-8")
+        if (token.isNotBlank() && token != COOKIE_SESSION_MARKER) {
+            requestBuilder.header("Authorization", "Bearer $token")
         }
-        chain.proceed(request)
+        chain.proceed(requestBuilder.build())
+    }
+
+    /** Forces UTF-8 on every response that lacks an explicit charset. */
+    private val utf8Interceptor = Interceptor { chain ->
+        val response = chain.proceed(chain.request())
+        val contentType = response.header("Content-Type") ?: ""
+        if ("charset" !in contentType.lowercase() && "application/json" in contentType.lowercase()) {
+            val body = response.body
+            if (body != null) {
+                val bytes = body.bytes()
+                val fixedBody = okhttp3.ResponseBody.create(
+                    okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                    bytes
+                )
+                return@Interceptor response.newBuilder().body(fixedBody).build()
+            }
+        }
+        response
     }
 
     private val client: OkHttpClient by lazy {
@@ -76,6 +94,7 @@ object RetrofitClient {
         OkHttpClient.Builder()
             .cookieJar(cookieJar)
             .addInterceptor(authHeaderInterceptor)
+            .addInterceptor(utf8Interceptor)
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .build()
