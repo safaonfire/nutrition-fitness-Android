@@ -1,7 +1,7 @@
 package tn.rnu.isetr.nutritionfitness.data.repository
 
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-import com.google.gson.reflect.TypeToken
 import tn.rnu.isetr.nutritionfitness.data.remote.ActiviteDto
 import tn.rnu.isetr.nutritionfitness.data.remote.ApiService
 import tn.rnu.isetr.nutritionfitness.data.remote.CaloriesPointDto
@@ -17,11 +17,11 @@ import tn.rnu.isetr.nutritionfitness.model.Resource
 
 /**
  * Repository des statistiques et progrès :
- *  - US37 : saisie de poids, courbe poids, barres calories, écran consolidé
+ *  - US37 : saisie de poids (201), courbe poids (kg), barres calories (kcal),
+ *    écran consolidé GET /api/clients/statistiques?jours=
  *  - US38 : historique consolidé + comparaison de deux périodes
  *
- * Aucune calorie n'est calculée côté mobile : le backend fournit
- * totalCalories et les points date/calories.
+ * Aucune calorie n'est calculée côté mobile.
  */
 class StatsRepository(private val api: ApiService) {
 
@@ -31,7 +31,7 @@ class StatsRepository(private val api: ApiService) {
         return try {
             val response = api.addPoids(PoidsRequest(poids = poids, date = dateIso, note = note))
             if (response.isSuccessful) Resource.Success(Unit)
-            else JsonTreeParsers.httpError(response, "Échec de l'enregistrement du poids.")
+            else NetworkErrorParser.toHttpError(response, "Échec de l'enregistrement du poids.")
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
         }
@@ -43,34 +43,33 @@ class StatsRepository(private val api: ApiService) {
         return try {
             val response = api.getStatistiques(jours)
             if (response.isSuccessful) {
-                val root = response.body()
-                if (root == null || !root.isJsonObject) {
-                    Resource.Success(StatistiquesBundle())
-                } else {
-                    val obj = root.asJsonObject
-                    Resource.Success(
-                        StatistiquesBundle(
-                            objectif = obj.pickString("objectif"),
-                            poidsActuel = obj.pickDouble("poidsActuel", "poidsCourant", "poidsActuelKg"),
-                            courbePoids = JsonTreeParsers.parseListElement(
-                                obj.pick("courbePoids", "courbe", "pointsPoids", "poids", "pesees"),
-                                object : TypeToken<List<PoidsPointDto>>() {}
-                            ),
-                            barresCalories = JsonTreeParsers.parseListElement(
-                                obj.pick("barresCalories", "barres", "pointsCalories", "calories"),
-                                object : TypeToken<List<CaloriesPointDto>>() {}
-                            ),
-                            totalMinutes = obj.pickInt("totalMinutes", "minutesTotales"),
-                            totalCalories = obj.pickInt("totalCalories", "caloriesTotales")
-                        )
-                    )
-                }
+                Resource.Success(parseStatistiques(response.body()))
             } else {
-                JsonTreeParsers.httpError(response, "Impossible de charger vos statistiques.")
+                NetworkErrorParser.toHttpError(response, "Impossible de charger vos statistiques.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
         }
+    }
+
+    private fun parseStatistiques(root: JsonElement?): StatistiquesBundle {
+        if (root == null || !root.isJsonObject) return StatistiquesBundle()
+        val obj: JsonObject = root.asJsonObject
+
+        return StatistiquesBundle(
+            objectif = JsonTreeParsers.pickString(obj, "objectif"),
+            poidsActuel = JsonTreeParsers.pickDouble(obj, "poidsActuel", "poidsCourant", "poidsActuelKg"),
+            courbePoids = JsonTreeParsers.parseList(
+                JsonTreeParsers.pick(obj, "courbePoids", "courbe", "pointsPoids", "poids", "pesees"),
+                JsonTreeParsers.listTypeOf(PoidsPointDto::class.java)
+            ),
+            barresCalories = JsonTreeParsers.parseList(
+                JsonTreeParsers.pick(obj, "barresCalories", "barres", "pointsCalories", "calories"),
+                JsonTreeParsers.listTypeOf(CaloriesPointDto::class.java)
+            ),
+            totalMinutes = JsonTreeParsers.pickInt(obj, "totalMinutes", "minutesTotales"),
+            totalCalories = JsonTreeParsers.pickInt(obj, "totalCalories", "caloriesTotales")
+        )
     }
 
     // ── US38 : historique consolidé ─────────────────────────────────────────
@@ -82,34 +81,33 @@ class StatsRepository(private val api: ApiService) {
                 fin = fin?.takeIf { it.isNotBlank() }
             )
             if (response.isSuccessful) {
-                val root = response.body()
-                if (root == null || !root.isJsonObject) {
-                    Resource.Success(HistoriqueBundle())
-                } else {
-                    val obj = root.asJsonObject
-                    Resource.Success(
-                        HistoriqueBundle(
-                            poids = JsonTreeParsers.parseListElement(
-                                obj.pick("poids", "pesees", "historiquePoids"),
-                                object : TypeToken<List<HistoriquePoidsEntree>>() {}
-                            ),
-                            changementsObjectif = JsonTreeParsers.parseListElement(
-                                obj.pick("changementsObjectif", "objectifs", "changements"),
-                                object : TypeToken<List<ChangementObjectifDto>>() {}
-                            ),
-                            activites = JsonTreeParsers.parseListElement(
-                                obj.pick("activites", "liste", "contenu"),
-                                object : TypeToken<List<ActiviteDto>>() {}
-                            )
-                        )
-                    )
-                }
+                Resource.Success(parseHistorique(response.body()))
             } else {
-                JsonTreeParsers.httpError(response, "Impossible de charger votre historique.")
+                NetworkErrorParser.toHttpError(response, "Impossible de charger votre historique.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
         }
+    }
+
+    private fun parseHistorique(root: JsonElement?): HistoriqueBundle {
+        if (root == null || !root.isJsonObject) return HistoriqueBundle()
+        val obj: JsonObject = root.asJsonObject
+
+        return HistoriqueBundle(
+            poids = JsonTreeParsers.parseList(
+                JsonTreeParsers.pick(obj, "poids", "pesees", "historiquePoids"),
+                JsonTreeParsers.listTypeOf(HistoriquePoidsEntree::class.java)
+            ),
+            changementsObjectif = JsonTreeParsers.parseList(
+                JsonTreeParsers.pick(obj, "changementsObjectif", "objectifs", "changements"),
+                JsonTreeParsers.listTypeOf(ChangementObjectifDto::class.java)
+            ),
+            activites = JsonTreeParsers.parseList(
+                JsonTreeParsers.pick(obj, "activites", "liste", "contenu"),
+                JsonTreeParsers.listTypeOf(ActiviteDto::class.java)
+            )
+        )
     }
 
     // ── US38 : comparaison de deux périodes ─────────────────────────────────
@@ -120,29 +118,28 @@ class StatsRepository(private val api: ApiService) {
         return try {
             val response = api.getComparaison(p1debut, p1fin, p2debut, p2fin)
             if (response.isSuccessful) {
-                val root = response.body()
-                if (root == null || !root.isJsonObject) {
-                    Resource.Success(ComparaisonBundle())
-                } else {
-                    val obj = root.asJsonObject
-                    Resource.Success(
-                        ComparaisonBundle(
-                            periode1 = JsonTreeParsers.parseBody(
-                                obj.pick("periode1", "p1", "resume1", "premiere"),
-                                ComparaisonResume::class.java
-                            ),
-                            periode2 = JsonTreeParsers.parseBody(
-                                obj.pick("periode2", "p2", "resume2", "seconde"),
-                                ComparaisonResume::class.java
-                            )
-                        )
-                    )
-                }
+                Resource.Success(parseComparaison(response.body()))
             } else {
-                JsonTreeParsers.httpError(response, "Impossible de charger la comparaison.")
+                NetworkErrorParser.toHttpError(response, "Impossible de charger la comparaison.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
         }
+    }
+
+    private fun parseComparaison(root: JsonElement?): ComparaisonBundle {
+        if (root == null || !root.isJsonObject) return ComparaisonBundle()
+        val obj: JsonObject = root.asJsonObject
+
+        return ComparaisonBundle(
+            periode1 = JsonTreeParsers.parseOne(
+                JsonTreeParsers.pick(obj, "periode1", "p1", "resume1", "premiere"),
+                ComparaisonResume::class.java
+            ),
+            periode2 = JsonTreeParsers.parseOne(
+                JsonTreeParsers.pick(obj, "periode2", "p2", "resume2", "seconde"),
+                ComparaisonResume::class.java
+            )
+        )
     }
 }

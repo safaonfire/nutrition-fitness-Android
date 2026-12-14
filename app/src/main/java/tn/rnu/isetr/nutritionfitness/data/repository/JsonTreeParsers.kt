@@ -2,88 +2,80 @@ package tn.rnu.isetr.nutritionfitness.data.repository
 
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-import com.google.gson.reflect.TypeToken
-import retrofit2.Response
-import tn.rnu.isetr.nutritionfitness.data.remote.RetrofitClient
-import tn.rnu.isetr.nutritionfitness.model.Resource
+import java.lang.reflect.Type
 
 /**
- * Helpers de parsing tolérant partagés par les repositories de suivi sportif :
- * le backend peut renvoyer soit une racine tableau, soit un objet enveloppe
- * dont la liste se trouve sous plusieurs clés possibles.
+ * Helpers de parsing tolérant partagés par les repositories de suivi sportif.
+ * Le backend peut renvoyer une racine tableau ou un objet enveloppe dont la
+ * liste se trouve sous plusieurs clés possibles ; Gson est celui de
+ * RetrofitClient (TypeAdapter LocalDateTime inclus).
  */
 object JsonTreeParsers {
 
-    inline fun <reified T> parseBody(body: com.google.gson.JsonElement?, clazz: Class<T>): T? {
-        if (body == null || body.isJsonNull) return null
-        return try {
-            RetrofitClient.gson.fromJson(body, clazz)
-        } catch (_: Exception) {
-            null
-        }
-    }
+    /** java.util.List<clazz> en java.lang.reflect.Type, sans ctor protégé. */
+    fun listTypeOf(clazz: Class<*>): Type =
+        com.google.gson.reflect.TypeToken.getParameterized(List::class.java, clazz).type
 
-    inline fun <reified T> parseListElement(element: JsonElement?, listType: TypeToken<List<T>>): List<T> {
-        if (element == null || element.isJsonNull) return emptyList()
+    /** Désérialise un élément JSON (tableau) en List<T> ; jamais null ni crash. */
+    fun <T> parseList(element: JsonElement?, type: Type): List<T> {
+        if (element == null || element.isJsonNull || !element.isJsonArray) return emptyList()
         return try {
-            if (element.isJsonArray) {
-                RetrofitClient.gson.fromJson(element, listType.type) ?: emptyList()
-            } else {
-                emptyList()
-            }
+            @Suppress("UNCHECKED_CAST")
+            tn.rnu.isetr.nutritionfitness.data.remote.RetrofitClient.gson
+                .fromJson<List<T>>(element, type) ?: emptyList()
         } catch (_: Exception) {
             emptyList()
         }
     }
 
-    /** Retourne le premier champ présent parmi les clés candidates. */
-    fun JsonObject.pick(vararg keys: String): JsonElement? {
-        for (k in keys) {
-            val e = get(k)
-            if (e != null && !e.isJsonNull) return e
+    /** Désérialise un objet JSON en T? ; null silencieux en cas d'échec. */
+    fun <T> parseOne(element: JsonElement?, clazz: Class<T>): T? {
+        if (element == null || element.isJsonNull) return null
+        return try {
+            tn.rnu.isetr.nutritionfitness.data.remote.RetrofitClient.gson.fromJson(element, clazz)
+        } catch (_: Exception) {
+            null
         }
-        return null
-    }
-
-    fun JsonObject.pickDouble(vararg keys: String): Double? {
-        val e = pick(*keys) ?: return null
-        return try {
-            if (e.isJsonPrimitive) e.asDouble else null
-        } catch (_: Exception) { null }
-    }
-
-    fun JsonObject.pickInt(vararg keys: String): Int? {
-        val d = pickDouble(*keys) ?: return null
-        return d.toInt()
-    }
-
-    fun JsonObject.pickString(vararg keys: String): String? {
-        val e = pick(*keys) ?: return null
-        return try {
-            if (e.isJsonPrimitive) e.asString else null
-        } catch (_: Exception) { null }
     }
 
     /**
-     * Extrait une liste depuis une réponse : soit la racine est un tableau,
-     * soit c'est un objet contenant la liste sous l'une des clés candidates.
+     * Extrait une liste depuis le corps d'une réponse :
+     * racine tableau, ou objet enveloppe contenant la liste sous l'une des
+     * clés candidates.
      */
-    inline fun <reified T> Response<JsonObject>.extractList(
-        vararg containerKeys: String,
-        listType: TypeToken<List<T>>
-    ): List<T> {
-        val root: JsonElement = body() ?: return emptyList()
-        if (root.isJsonArray) return parseListElement(root, listType)
-        if (root.isJsonObject) {
+    fun <T> listFromBody(body: JsonElement?, type: Type, vararg containerKeys: String): List<T> {
+        if (body == null || body.isJsonNull) return emptyList()
+        if (body.isJsonArray) return parseList(body, type)
+        if (body.isJsonObject) {
+            val obj = body.asJsonObject
             for (key in containerKeys) {
-                val e = root.asJsonObject.get(key)
-                if (e != null && e.isJsonArray) return parseListElement(e, listType)
+                val e = obj.get(key)
+                if (e != null && e.isJsonArray) return parseList(e, type)
             }
         }
         return emptyList()
     }
 
-    /** Erreur HTTP → Resource.Error avec message serveur (utile pour 400). */
-    fun <T> httpError(response: Response<JsonObject>, fallback: String): Resource.Error =
-        NetworkErrorParser.toHttpError(response, fallback = fallback)
+    // ── Accès tolérant aux champs d'un JsonObject ────────────────────────────
+
+    fun pick(obj: JsonObject, vararg keys: String): JsonElement? {
+        for (k in keys) {
+            val e = obj.get(k)
+            if (e != null && !e.isJsonNull) return e
+        }
+        return null
+    }
+
+    fun pickDouble(obj: JsonObject, vararg keys: String): Double? {
+        val e = pick(obj, *keys) ?: return null
+        return try { e.asDouble } catch (_: Exception) { null }
+    }
+
+    fun pickInt(obj: JsonObject, vararg keys: String): Int? =
+        pickDouble(obj, *keys)?.toInt()
+
+    fun pickString(obj: JsonObject, vararg keys: String): String? {
+        val e = pick(obj, *keys) ?: return null
+        return try { e.asString } catch (_: Exception) { null }
+    }
 }

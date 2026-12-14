@@ -1,7 +1,7 @@
 package tn.rnu.isetr.nutritionfitness.data.repository
 
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-import com.google.gson.reflect.TypeToken
 import tn.rnu.isetr.nutritionfitness.data.remote.ActiviteDto
 import tn.rnu.isetr.nutritionfitness.data.remote.ActiviteRequest
 import tn.rnu.isetr.nutritionfitness.data.remote.ApiService
@@ -30,12 +30,14 @@ class SportRepository(private val api: ApiService) {
             )
             if (response.isSuccessful) {
                 Resource.Success(
-                    response.extractList("exercices", "contenu", "liste") {
-                        TypeToken<List<ExerciceCatalogueDto>>()
-                    }
+                    JsonTreeParsers.listFromBody(
+                        response.body(),
+                        JsonTreeParsers.listTypeOf(ExerciceCatalogueDto::class.java),
+                        "exercices", "contenu", "liste"
+                    )
                 )
             } else {
-                JsonTreeParsers.httpError(response, "Impossible de charger le catalogue d'exercices.")
+                NetworkErrorParser.toHttpError(response, "Impossible de charger le catalogue d'exercices.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
@@ -48,11 +50,11 @@ class SportRepository(private val api: ApiService) {
         return try {
             val response = api.addActivite(request)
             if (response.isSuccessful) {
-                val created = JsonTreeParsers.parseBody(response.body(), ActiviteDto::class.java)
+                val created = JsonTreeParsers.parseOne(response.body(), ActiviteDto::class.java)
                 if (created != null && created.id != null) Resource.Success(created)
                 else Resource.Error("Activité créée mais réponse illisible.")
             } else {
-                JsonTreeParsers.httpError(response, "Échec de l'enregistrement de l'activité.")
+                NetworkErrorParser.toHttpError(response, "Échec de l'enregistrement de l'activité.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
@@ -63,11 +65,11 @@ class SportRepository(private val api: ApiService) {
         return try {
             val response = api.updateActivite(id, request)
             if (response.isSuccessful) {
-                val updated = JsonTreeParsers.parseBody(response.body(), ActiviteDto::class.java)
+                val updated = JsonTreeParsers.parseOne(response.body(), ActiviteDto::class.java)
                 if (updated != null) Resource.Success(updated)
                 else Resource.Success(ActiviteDto(id = id))
             } else {
-                JsonTreeParsers.httpError(response, "Échec de la modification de l'activité.")
+                NetworkErrorParser.toHttpError(response, "Échec de la modification de l'activité.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
@@ -78,7 +80,7 @@ class SportRepository(private val api: ApiService) {
         return try {
             val response = api.deleteActivite(id)
             if (response.isSuccessful || response.code() == 204) Resource.Success(Unit)
-            else JsonTreeParsers.httpError(response, "Échec de la suppression de l'activité.")
+            else NetworkErrorParser.toHttpError(response, "Échec de la suppression de l'activité.")
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
         }
@@ -97,42 +99,43 @@ class SportRepository(private val api: ApiService) {
                 fin = fin?.takeIf { it.isNotBlank() }
             )
             if (response.isSuccessful) {
-                val root = response.body()
-                if (root == null) {
-                    Resource.Success(JournalActivites())
-                } else if (root.isJsonArray) {
-                    val activites = JsonTreeParsers.parseListElement(
-                        root, TypeToken<List<ActiviteDto>>()
-                    )
-                    Resource.Success(
-                        JournalActivites(
-                            activites = activites,
-                            totalMinutes = activites.sumOf { it.dureeMinutes ?: 0 },
-                            totalCalories = activites.sumOf { (it.calories ?: 0.0).toInt() }
-                        )
-                    )
-                } else {
-                    val obj = root.asJsonObject
-                    val activites = JsonTreeParsers.parseListElement(
-                        obj.get("activites") ?: obj.get("liste") ?: obj.get("contenu"),
-                        TypeToken<List<ActiviteDto>>()
-                    )
-                    Resource.Success(
-                        JournalActivites(
-                            activites = activites,
-                            totalMinutes = obj.pickInt("totalMinutes", "minutesTotales")
-                                ?: activites.sumOf { it.dureeMinutes ?: 0 },
-                            totalCalories = obj.pickInt("totalCalories", "caloriesTotales")
-                                ?: activites.sumOf { (it.calories ?: 0.0).toInt() }
-                        )
-                    )
-                }
+                Resource.Success(parseJournal(response.body()))
             } else {
-                JsonTreeParsers.httpError(response, "Impossible de charger votre journal d'activités.")
+                NetworkErrorParser.toHttpError(response, "Impossible de charger votre journal d'activités.")
             }
         } catch (e: Exception) {
             NetworkErrorParser.toExceptionError(e)
         }
+    }
+
+    private fun parseJournal(root: JsonElement?): JournalActivites {
+        val type = JsonTreeParsers.listTypeOf(ActiviteDto::class.java)
+        if (root == null || root.isJsonNull) return JournalActivites()
+
+        val activites: List<ActiviteDto> = if (root.isJsonArray) {
+            JsonTreeParsers.parseList(root, type)
+        } else if (root.isJsonObject) {
+            JsonTreeParsers.listFromBody(
+                root, type, "activites", "liste", "contenu"
+            )
+        } else {
+            emptyList()
+        }
+
+        var totalMinutes = activites.sumOf { it.dureeMinutes ?: 0 }
+        var totalCalories = activites.sumOf { (it.calories ?: 0.0).toInt() }
+
+        if (root.isJsonObject) {
+            val obj: JsonObject = root.asJsonObject
+            JsonTreeParsers.pickInt(obj, "totalMinutes", "minutesTotales")?.let { totalMinutes = it }
+            JsonTreeParsers.pickInt(obj, "totalCalories", "caloriesTotales")?.let { totalCalories = it }
+        }
+
+        return JournalActivites(
+            activites = activites,
+            totalMinutes = totalMinutes,
+            totalCalories = totalCalories
+        )
     }
 
     companion object {
