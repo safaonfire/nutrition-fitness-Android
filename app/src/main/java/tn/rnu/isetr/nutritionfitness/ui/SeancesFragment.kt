@@ -1,11 +1,13 @@
 package tn.rnu.isetr.nutritionfitness.ui
 
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -24,7 +26,7 @@ import tn.rnu.isetr.nutritionfitness.viewmodel.SeanceViewModel
 
 /**
  * Écran « Mes Séances » : liste des séances sportives assignées par le coach.
- * Suit exactement le même pattern MVVM que PlanNutritionnelFragment.
+ * Affiche chaque exercice avec sa photo chargée depuis assets/exercices/.
  */
 class SeancesFragment : Fragment() {
 
@@ -50,11 +52,11 @@ class SeancesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        loadingState   = view.findViewById(R.id.seanceLoadingState)
-        emptyState     = view.findViewById(R.id.seanceEmptyState)
-        errorState     = view.findViewById(R.id.seanceErrorState)
-        swipeRefresh   = view.findViewById(R.id.seanceSwipeRefresh)
-        listContainer  = view.findViewById(R.id.seanceListContainer)
+        loadingState  = view.findViewById(R.id.seanceLoadingState)
+        emptyState    = view.findViewById(R.id.seanceEmptyState)
+        errorState    = view.findViewById(R.id.seanceErrorState)
+        swipeRefresh  = view.findViewById(R.id.seanceSwipeRefresh)
+        listContainer = view.findViewById(R.id.seanceListContainer)
 
         view.findViewById<Button>(R.id.seanceEmptyRefreshBtn).setOnClickListener {
             seanceViewModel.refresh()
@@ -116,7 +118,6 @@ class SeancesFragment : Fragment() {
             card.findViewById<TextView>(R.id.seanceNbExercices).text =
                 if (nb <= 1) "$nb exercice" else "$nb exercices"
 
-            // Résumé des muscles ciblés sur tous les exercices
             val muscles = seance.exercices
                 .mapNotNull { it.musclesCibles?.trim() }
                 .filter { it.isNotBlank() }
@@ -166,7 +167,9 @@ class SeancesFragment : Fragment() {
         }
 
         val container = dialogView.findViewById<LinearLayout>(R.id.detailExercicesContainer)
-        seance.exercices.forEach { exo -> container.addView(buildExerciceCard(exo)) }
+        seance.exercices.forEach { exo ->
+            container.addView(buildExerciceCard(exo))
+        }
 
         dialogView.findViewById<Button>(R.id.detailSeanceCloseBtn).setOnClickListener {
             dialog.dismiss()
@@ -175,45 +178,57 @@ class SeancesFragment : Fragment() {
         dialog.show()
     }
 
+    // ── Construction d'une carte exercice ─────────────────────────────────────
+
     private fun buildExerciceCard(exo: ExerciceDto): View {
         val card = layoutInflater.inflate(R.layout.item_exercice, null, false)
 
+        // ── Photo ──────────────────────────────────────────────────────────
+        val photoView = card.findViewById<ImageView>(R.id.exoPhoto)
+        val photoName = exo.photo?.trim()
+        if (!photoName.isNullOrBlank()) {
+            loadExercicePhoto(photoName, photoView)
+        }
+
+        // ── Nom ────────────────────────────────────────────────────────────
         card.findViewById<TextView>(R.id.exoNom).text = exo.nom
 
+        // ── Niveau ────────────────────────────────────────────────────────
         val niveauView = card.findViewById<TextView>(R.id.exoNiveau)
         if (!exo.niveau.isNullOrBlank()) {
             niveauView.text = labelNiveau(exo.niveau)
             niveauView.visibility = View.VISIBLE
         }
 
+        // ── Muscles ───────────────────────────────────────────────────────
         val musclesView = card.findViewById<TextView>(R.id.exoMuscles)
         if (!exo.musclesCibles.isNullOrBlank()) {
             musclesView.text = "💪 ${exo.musclesCibles}"
             musclesView.visibility = View.VISIBLE
         }
 
-        // Séries
+        // ── Séries ────────────────────────────────────────────────────────
         val seriesBox = card.findViewById<View>(R.id.exoSeriesBox)
         if (exo.series != null && exo.series > 0) {
             card.findViewById<TextView>(R.id.exoSeriesVal).text = exo.series.toString()
             seriesBox.visibility = View.VISIBLE
         }
 
-        // Répétitions
+        // ── Répétitions ───────────────────────────────────────────────────
         val repsBox = card.findViewById<View>(R.id.exoRepsBox)
         if (exo.repetitions != null && exo.repetitions > 0) {
             card.findViewById<TextView>(R.id.exoRepsVal).text = exo.repetitions.toString()
             repsBox.visibility = View.VISIBLE
         }
 
-        // Repos
+        // ── Repos ─────────────────────────────────────────────────────────
         val reposBox = card.findViewById<View>(R.id.exoReposBox)
         if (exo.reposSecondes != null && exo.reposSecondes > 0) {
             card.findViewById<TextView>(R.id.exoReposVal).text = exo.reposSecondes.toString()
             reposBox.visibility = View.VISIBLE
         }
 
-        // Durée (exercice à la durée)
+        // ── Durée ─────────────────────────────────────────────────────────
         val dureeView = card.findViewById<TextView>(R.id.exoDuree)
         if (exo.dureeSecondes != null && exo.dureeSecondes > 0) {
             val min = exo.dureeSecondes / 60
@@ -222,7 +237,7 @@ class SeancesFragment : Fragment() {
             dureeView.visibility = View.VISIBLE
         }
 
-        // Description
+        // ── Description ───────────────────────────────────────────────────
         val descView = card.findViewById<TextView>(R.id.exoDescription)
         if (!exo.description.isNullOrBlank()) {
             descView.text = exo.description
@@ -232,13 +247,43 @@ class SeancesFragment : Fragment() {
         return card
     }
 
+    /**
+     * Charge la photo d'un exercice depuis assets/exercices/.
+     *
+     * Le backend stocke le nom de fichier tel quel (ex: "squat.jpg",
+     * "Push-ups (Pompes).jpg"). On essaie d'abord le nom exact, puis
+     * quelques variantes communes en cas de légère différence de casse.
+     */
+    private fun loadExercicePhoto(fileName: String, imageView: ImageView) {
+        val candidates = listOf(
+            "exercices/$fileName",
+            "exercices/${fileName.lowercase()}",
+            "exercices/${fileName.replaceFirstChar { it.uppercase() }}"
+        )
+        for (path in candidates) {
+            try {
+                requireContext().assets.open(path).use { stream ->
+                    val bitmap = BitmapFactory.decodeStream(stream)
+                    if (bitmap != null) {
+                        imageView.setImageBitmap(bitmap)
+                        imageView.visibility = View.VISIBLE
+                        return
+                    }
+                }
+            } catch (_: Exception) {
+                // Try next candidate
+            }
+        }
+        // No photo found — keep ImageView hidden (visibility="gone" in XML)
+    }
+
     // ── Helpers ───────────────────────────────────────────────────────────────
 
     private fun showView(target: View) {
-        loadingState.visibility  = if (target == loadingState)  View.VISIBLE else View.GONE
-        emptyState.visibility    = if (target == emptyState)    View.VISIBLE else View.GONE
-        errorState.visibility    = if (target == errorState)    View.VISIBLE else View.GONE
-        swipeRefresh.visibility  = if (target == swipeRefresh)  View.VISIBLE else View.GONE
+        loadingState.visibility = if (target == loadingState)  View.VISIBLE else View.GONE
+        emptyState.visibility   = if (target == emptyState)    View.VISIBLE else View.GONE
+        errorState.visibility   = if (target == errorState)    View.VISIBLE else View.GONE
+        swipeRefresh.visibility = if (target == swipeRefresh)  View.VISIBLE else View.GONE
     }
 
     private fun labelNiveau(niveau: String): String = when (niveau.lowercase()) {
