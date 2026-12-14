@@ -6,7 +6,9 @@ import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
 import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.ResponseBody.Companion.toResponseBody
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import tn.rnu.isetr.nutritionfitness.data.local.SessionPreferences
@@ -79,10 +81,7 @@ object RetrofitClient {
             val body = response.body
             if (body != null) {
                 val bytes = body.bytes()
-                val fixedBody = okhttp3.ResponseBody.create(
-                    okhttp3.MediaType.parse("application/json; charset=utf-8"),
-                    bytes
-                )
+                val fixedBody = bytes.toResponseBody("application/json; charset=utf-8".toMediaType())
                 return@Interceptor response.newBuilder().body(fixedBody).build()
             }
         }
