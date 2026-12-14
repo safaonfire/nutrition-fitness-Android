@@ -11,6 +11,8 @@ import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.SeanceRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.SportRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.StatsRepository
 import tn.rnu.isetr.nutritionfitness.viewmodel.AppViewModelFactory
 
 class NutriFitApplication : Application() {
@@ -60,6 +62,14 @@ class NutriFitApplication : Application() {
         SeanceRepository(api = RetrofitClient.api)
     }
 
+    val sportRepository: SportRepository by lazy {
+        SportRepository(api = RetrofitClient.api)
+    }
+
+    val statsRepository: StatsRepository by lazy {
+        StatsRepository(api = RetrofitClient.api)
+    }
+
     val viewModelFactory: AppViewModelFactory by lazy {
         AppViewModelFactory(
             authRepository = authRepository,
@@ -67,7 +77,9 @@ class NutriFitApplication : Application() {
             healthTrackingRepository = healthTrackingRepository,
             nutritionPlanRepository = nutritionPlanRepository,
             messagingRepository = messagingRepository,
-            seanceRepository = seanceRepository
+            seanceRepository = seanceRepository,
+            sportRepository = sportRepository,
+            statsRepository = statsRepository
         )
     }
 

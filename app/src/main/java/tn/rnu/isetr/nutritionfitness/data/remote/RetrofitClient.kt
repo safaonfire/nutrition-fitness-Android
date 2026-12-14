@@ -5,6 +5,9 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
+import com.google.gson.JsonParseException
+import com.google.gson.JsonSerializationContext
+import com.google.gson.JsonSerializer
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -13,6 +16,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import tn.rnu.isetr.nutritionfitness.data.local.SessionPreferences
 import java.lang.reflect.Type
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
@@ -55,11 +60,46 @@ object RetrofitClient {
         }
     }
 
-    private val gson = GsonBuilder()
+    /**
+     * TypeAdapter LocalDateTime (ISO-8601) : accepte "AAAA-MM-JJTHH:mm[:ss]"
+     * ainsi que les dates seules "AAAA-MM-JJ" renvoyées par le backend.
+     */
+    private val localDateTimeAdapter = object : JsonSerializer<LocalDateTime>, JsonDeserializer<LocalDateTime> {
+        private val isoFormatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+
+        override fun serialize(src: LocalDateTime, typeOfSrc: Type, context: JsonSerializationContext): com.google.gson.JsonElement =
+            com.google.gson.JsonPrimitive(src.format(isoFormatter))
+
+        override fun deserialize(
+            json: com.google.gson.JsonElement,
+            typeOfT: Type,
+            context: JsonDeserializationContext
+        ): LocalDateTime? {
+            val raw = try { json.asString.trim() } catch (_: Exception) { return null }
+            if (raw.isEmpty()) return null
+            return try {
+                LocalDateTime.parse(raw, isoFormatter)
+            } catch (_: Exception) {
+                try {
+                    java.time.LocalDate.parse(raw).atStartOfDay()
+                } catch (_: Exception) {
+                    try {
+                        LocalDateTime.parse(raw.substring(0, 19))
+                    } catch (_: Exception) {
+                        throw JsonParseException("Date illisible : $raw")
+                    }
+                }
+            }
+        }
+    }
+
+    val gson: com.google.gson.Gson by lazy { gsonBuilder.create() }
+
+    private val gsonBuilder = GsonBuilder()
         .disableHtmlEscaping()
+        .registerTypeAdapter(LocalDateTime::class.java, localDateTimeAdapter)
         .registerTypeAdapter(Double::class.javaObjectType, lenientDoubleDeserializer)
         .registerTypeAdapter(Int::class.javaObjectType, lenientIntDeserializer)
-        .create()
 
     private val authHeaderInterceptor = Interceptor { chain ->
         val original = chain.request()
@@ -98,6 +138,18 @@ object RetrofitClient {
             .readTimeout(20, TimeUnit.SECONDS)
             .build()
     }
+
+    /** Client HTTP partagé (chargement des photos d'exercices servies par le backend). */
+    val httpClient: OkHttpClient get() = client
+
+    /**
+     * URL complète d'une photo d'exercice servie par le backend
+     * (GET {BASE_URL}exercices/{photo}). Le nom de fichier est encodé
+     * car il peut contenir espaces et parenthèses.
+     */
+    fun photoUrl(photo: String): String =
+        BASE_URL + "exercices/" + java.net.URLEncoder.encode(photo, "UTF-8")
+            .replace("+", "%20")
 
     val api: ApiService by lazy {
         Retrofit.Builder()

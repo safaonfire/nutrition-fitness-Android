@@ -20,6 +20,11 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import tn.rnu.isetr.nutritionfitness.model.Resource
 import tn.rnu.isetr.nutritionfitness.ui.ConversationsFragment
+import tn.rnu.isetr.nutritionfitness.ui.ComparaisonFragment
+import tn.rnu.isetr.nutritionfitness.ui.ExercicesCatalogueFragment
+import tn.rnu.isetr.nutritionfitness.ui.ActivitesJournalFragment
+import tn.rnu.isetr.nutritionfitness.ui.StatistiquesFragment
+import tn.rnu.isetr.nutritionfitness.ui.HistoriqueFragment
 import tn.rnu.isetr.nutritionfitness.ui.HealthTrackingFragment
 import tn.rnu.isetr.nutritionfitness.ui.ObjectifsFragment
 import tn.rnu.isetr.nutritionfitness.ui.PlanNutritionnelFragment
@@ -114,6 +119,22 @@ class HomeActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.menuItemSeances).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
             navigateToSeances()
+        }
+        findViewById<LinearLayout>(R.id.menuItemExercices).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToExercices()
+        }
+        findViewById<LinearLayout>(R.id.menuItemActivites).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToActivites()
+        }
+        findViewById<LinearLayout>(R.id.menuItemStatistiques).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToStatistiques()
+        }
+        findViewById<LinearLayout>(R.id.menuItemHistorique).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToHistorique()
         }
         findViewById<LinearLayout>(R.id.menuItemHealthTracking).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -230,6 +251,26 @@ class HomeActivity : AppCompatActivity() {
 
     fun navigateToSeances() {
         showFragment(SeancesFragment())
+    }
+
+    fun navigateToExercices() {
+        showFragment(ExercicesCatalogueFragment())
+    }
+
+    fun navigateToActivites() {
+        showFragment(ActivitesJournalFragment())
+    }
+
+    fun navigateToStatistiques() {
+        showFragment(StatistiquesFragment())
+    }
+
+    fun navigateToHistorique() {
+        showFragment(HistoriqueFragment())
+    }
+
+    fun navigateToComparaison() {
+        showFragment(ComparaisonFragment())
     }
 
     fun navigateToHealthTracking() {

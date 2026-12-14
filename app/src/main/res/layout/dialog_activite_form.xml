@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E8">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView
+            android:id="@+id/formTitre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#194130"
+            android:text="Nouvelle activité"
+            android:layout_marginBottom="6dp"/>
+
+        <TextView
+            android:id="@+id/formExerciceLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="#2D5A27"
+            android:paddingBottom="4dp"
+            android:visibility="gone"/>
+
+        <EditText
+            android:id="@+id/formNomInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Nom de l'activité (si exercice libre)"
+            android:inputType="textCapSentences"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"
+            android:layout_marginBottom="10dp"/>
+
+        <EditText
+            android:id="@+id/formDateInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Date (JJ/MM/AAAA)"
+            android:inputType="date" android:focusable="false" android:clickable="true"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"
+            android:layout_marginBottom="10dp"/>
+
+        <EditText
+            android:id="@+id/formDureeInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Durée en minutes (> 0)"
+            android:inputType="number"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/input_rounded" android:textSize="14sp"
+            android:layout_marginBottom="10dp"/>
+
+        <Spinner
+            android:id="@+id/formIntensiteSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/formStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#B3261E" android:textSize="12sp"
+            android:paddingBottom="8dp" android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/formSubmitBtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Enregistrer"
+            android:textAllCaps="false" android:textSize="15sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:backgroundTint="#39795A"
+            android:layout_marginTop="6dp"/>
+    </LinearLayout>
+</ScrollView>

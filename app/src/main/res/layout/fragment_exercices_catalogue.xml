@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E8">
+
+    <!-- Chargement -->
+    <LinearLayout
+        android:id="@+id/exoLoadingState"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <ProgressBar android:layout_width="48dp" android:layout_height="48dp"
+            android:indeterminateTint="#2D5A27"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Chargement du catalogue…"
+            android:textColor="#6B7280" android:textSize="14sp"/>
+    </LinearLayout>
+
+    <!-- Erreur -->
+    <ScrollView
+        android:id="@+id/exoErrorState"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:orientation="vertical" android:padding="40dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="⚠️" android:textSize="48sp"/>
+            <TextView android:id="@+id/exoErrorMessage"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:gravity="center"
+                android:textColor="#B3261E" android:textSize="14sp"
+                tools:text="Erreur"/>
+            <Button android:id="@+id/exoErrorRetryBtn"
+                android:layout_width="wrap_content" android:layout_height="52dp"
+                android:layout_marginTop="24dp" android:paddingLeft="32dp" android:paddingRight="32dp"
+                android:text="Réessayer" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#39795A"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Contenu -->
+    <ScrollView
+        android:id="@+id/exoScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp" android:paddingRight="16dp"
+            android:paddingTop="16dp" android:paddingBottom="32dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Bibliothèque d'exercices" android:textSize="22sp"
+                android:textStyle="bold" android:textColor="#194130"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/exoSearchInput"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Rechercher un exercice par nom…"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:background="@drawable/input_rounded"
+                android:textSize="14sp"
+                android:layout_marginBottom="10dp"/>
+
+            <Spinner
+                android:id="@+id/exoNiveauSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="6dp"/>
+
+            <TextView android:id="@+id/exoEmptyText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Aucun exercice ne correspond à ces critères."
+                android:textColor="#6B7280" android:textSize="14sp"
+                android:gravity="center" android:padding="20dp"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:id="@+id/exoListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

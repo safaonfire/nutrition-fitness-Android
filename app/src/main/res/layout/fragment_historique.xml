@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E8">
+
+    <LinearLayout android:id="@+id/histLoadingState"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical" android:visibility="gone">
+        <ProgressBar android:layout_width="48dp" android:layout_height="48dp"
+            android:indeterminateTint="#2D5A27"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="Chargement de votre historique…"
+            android:textColor="#6B7280" android:textSize="14sp"/>
+    </LinearLayout>
+
+    <ScrollView android:id="@+id/histErrorState"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:orientation="vertical" android:padding="40dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="⚠️" android:textSize="48sp"/>
+            <TextView android:id="@+id/histErrorMessage"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:gravity="center"
+                android:textColor="#B3261E" android:textSize="14sp" tools:text="Erreur"/>
+            <Button android:id="@+id/histErrorRetryBtn"
+                android:layout_width="wrap_content" android:layout_height="52dp"
+                android:layout_marginTop="24dp" android:paddingLeft="32dp" android:paddingRight="32dp"
+                android:text="Réessayer" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#39795A"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <ScrollView android:id="@+id/histScroll"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone" android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp" android:paddingRight="16dp"
+            android:paddingTop="16dp" android:paddingBottom="32dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Mon Historique" android:textSize="22sp"
+                android:textStyle="bold" android:textColor="#194130"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Filtre période -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="12dp">
+                <EditText android:id="@+id/histDebutInput"
+                    android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="46dp" android:hint="Début (JJ/MM/AAAA)"
+                    android:inputType="date" android:focusable="false" android:clickable="true"
+                    android:paddingStart="12dp" android:paddingEnd="12dp"
+                    android:background="@drawable/input_rounded" android:textSize="13sp"
+                    android:layout_marginEnd="6dp"/>
+                <EditText android:id="@+id/histFinInput"
+                    android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="46dp" android:hint="Fin (JJ/MM/AAAA)"
+                    android:inputType="date" android:focusable="false" android:clickable="true"
+                    android:paddingStart="12dp" android:paddingEnd="12dp"
+                    android:background="@drawable/input_rounded" android:textSize="13sp"
+                    android:layout_marginEnd="6dp"/>
+                <Button android:id="@+id/histFilterBtn"
+                    android:layout_width="wrap_content" android:layout_height="46dp"
+                    android:text="Filtrer" android:textAllCaps="false" android:textSize="13sp"
+                    android:textColor="#FFFFFF" android:backgroundTint="#39795A"/>
+            </LinearLayout>
+
+            <Button android:id="@+id/histOpenComparaisonBtn"
+                android:layout_width="match_parent" android:layout_height="46dp"
+                android:text="Comparer deux périodes"
+                android:textAllCaps="false" android:textSize="13sp"
+                android:textColor="#39795A" android:backgroundTint="#E8F5E9"
+                android:layout_marginBottom="14dp"/>
+
+            <!-- Section poids -->
+            <LinearLayout android:id="@+id/histPoidsCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_white_rounded"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Pesées" android:textSize="16sp" android:textStyle="bold"
+                    android:textColor="#194130" android:paddingBottom="8dp"/>
+                <LinearLayout android:id="@+id/histPoidsContainer"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+            </LinearLayout>
+
+            <!-- Section changements d'objectif -->
+            <LinearLayout android:id="@+id/histObjectifsCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_white_rounded"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Changements d'objectif" android:textSize="16sp"
+                    android:textStyle="bold" android:textColor="#194130" android:paddingBottom="8dp"/>
+                <LinearLayout android:id="@+id/histObjectifsContainer"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+            </LinearLayout>
+
+            <!-- Section activités -->
+            <LinearLayout android:id="@+id/histActivitesCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_white_rounded"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Activités sportives" android:textSize="16sp"
+                    android:textStyle="bold" android:textColor="#194130" android:paddingBottom="8dp"/>
+                <LinearLayout android:id="@+id/histActivitesContainer"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+            </LinearLayout>
+
+            <TextView android:id="@+id/histEmptyText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Pas encore de données sur cette période."
+                android:textColor="#6B7280" android:textSize="14sp" android:gravity="center"
+                android:padding="24dp" android:visibility="gone"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

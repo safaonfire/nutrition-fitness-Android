@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E8">
+
+    <!-- Chargement -->
+    <LinearLayout android:id="@+id/statsLoadingState"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical" android:visibility="gone">
+        <ProgressBar android:layout_width="48dp" android:layout_height="48dp"
+            android:indeterminateTint="#2D5A27"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="Chargement de vos statistiques…"
+            android:textColor="#6B7280" android:textSize="14sp"/>
+    </LinearLayout>
+
+    <!-- Erreur -->
+    <ScrollView android:id="@+id/statsErrorState"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:orientation="vertical" android:padding="40dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="⚠️" android:textSize="48sp"/>
+            <TextView android:id="@+id/statsErrorMessage"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:gravity="center"
+                android:textColor="#B3261E" android:textSize="14sp" tools:text="Erreur"/>
+            <Button android:id="@+id/statsErrorRetryBtn"
+                android:layout_width="wrap_content" android:layout_height="52dp"
+                android:layout_marginTop="24dp" android:paddingLeft="32dp" android:paddingRight="32dp"
+                android:text="Réessayer" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#39795A"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Contenu -->
+    <ScrollView android:id="@+id/statsScroll"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone" android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp" android:paddingRight="16dp"
+            android:paddingTop="16dp" android:paddingBottom="32dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Mes Statistiques" android:textSize="22sp"
+                android:textStyle="bold" android:textColor="#194130"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Sélecteur 7/30/90 jours -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="12dp">
+                <Button android:id="@+id/statsJours7Btn"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="42dp"
+                    android:text="7 jours" android:textAllCaps="false" android:textSize="13sp"
+                    android:layout_marginEnd="6dp"/>
+                <Button android:id="@+id/statsJours30Btn"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="42dp"
+                    android:text="30 jours" android:textAllCaps="false" android:textSize="13sp"
+                    android:layout_marginEnd="6dp"/>
+                <Button android:id="@+id/statsJours90Btn"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="42dp"
+                    android:text="90 jours" android:textAllCaps="false" android:textSize="13sp"/>
+            </LinearLayout>
+
+            <!-- Carte résumé : objectif + poids actuel + totaux -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_white_rounded"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Résumé" android:textSize="16sp" android:textStyle="bold"
+                    android:textColor="#194130" android:paddingBottom="8dp"/>
+                <TextView android:id="@+id/statsObjectifText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="#374151"
+                    android:text="Objectif : —" android:paddingBottom="4dp"/>
+                <TextView android:id="@+id/statsPoidsActuelText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="#374151"
+                    android:text="Poids actuel : — kg" android:paddingBottom="4dp"/>
+                <TextView android:id="@+id/statsTotauxText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="#374151"
+                    android:text="Minutes sportives : — · Calories dépensées : — kcal"/>
+                <TextView android:id="@+id/statsStatusText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="#B3261E" android:textSize="12sp"
+                    android:paddingTop="6dp" android:visibility="gone"/>
+                <Button android:id="@+id/statsAddPoidsBtn"
+                    android:layout_width="match_parent" android:layout_height="44dp"
+                    android:text="+ Ajouter une pesée"
+                    android:textAllCaps="false" android:textSize="13sp"
+                    android:textColor="#FFFFFF" android:backgroundTint="#39795A"
+                    android:layout_marginTop="10dp"/>
+            </LinearLayout>
+
+            <!-- Courbe poids -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_white_rounded"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Évolution du poids (kg)" android:textSize="15sp"
+                    android:textStyle="bold" android:textColor="#194130"
+                    android:paddingBottom="8dp"/>
+                <tn.rnu.isetr.nutritionfitness.ui.WeightChartView
+                    android:id="@+id/statsWeightChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"/>
+            </LinearLayout>
+
+            <!-- Barres calories -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_white_rounded"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Calories dépensées (kcal)" android:textSize="15sp"
+                    android:textStyle="bold" android:textColor="#194130"
+                    android:paddingBottom="8dp"/>
+                <tn.rnu.isetr.nutritionfitness.ui.CaloriesBarChartView
+                    android:id="@+id/statsCaloriesChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"/>
+            </LinearLayout>
+
+            <TextView android:id="@+id/statsEmptyText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Pas encore de données : ajoutez des pesées et des activités pour voir vos statistiques."
+                android:textColor="#6B7280" android:textSize="14sp" android:gravity="center"
+                android:padding="24dp" android:visibility="gone"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
