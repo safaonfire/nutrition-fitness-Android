@@ -85,11 +85,12 @@ interface ApiService {
     // ── Suivi sportif :JsonObject brut, parsing tolérant dans les Repositories ──
 
     // US19 — catalogue d'exercices (recherche nom + filtre niveau)
+    // Le backend renvoie un tableau JSON [...] à la racine → List<ExerciceCatalogueDto>
     @GET("api/clients/exercices")
     suspend fun getExercices(
         @Query("search") search: String? = null,
         @Query("niveau") niveau: String? = null
-    ): Response<JsonElement>
+    ): Response<List<ExerciceCatalogueDto>>
 
     // US20 — journal personnel d'activités
     @POST("api/clients/activites")

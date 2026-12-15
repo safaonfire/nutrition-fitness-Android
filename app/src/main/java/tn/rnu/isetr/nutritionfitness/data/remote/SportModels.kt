@@ -8,17 +8,17 @@ import java.time.LocalDateTime
 // ---------------------------------------------------------------------------
 
 data class ExerciceCatalogueDto(
-    val id: Int? = null,
-    val nom: String? = null,
+    val id: Int = 0,
+    val nom: String = "",
+    val niveau: String? = null,
     val description: String? = null,
     val musclesCibles: String? = null,
-    val photo: String? = null,
-    val kcalReference30min: Double? = null,
-    val niveau: String? = null,
     val series: Int? = null,
     val repetitions: Int? = null,
-    val dureeSecondes: Int? = null,
-    val reposSecondes: Int? = null
+    val dureeEstimeeMinutes: Int? = null,
+    val intensite: String? = null,
+    val photo: String? = null,
+    val kcalReference30min: Double = 0.0
 )
 
 // ---------------------------------------------------------------------------

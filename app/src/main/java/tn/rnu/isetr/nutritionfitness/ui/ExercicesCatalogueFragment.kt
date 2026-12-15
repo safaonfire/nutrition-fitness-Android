@@ -130,8 +130,8 @@ class ExercicesCatalogueFragment : Fragment() {
             card.findViewById<TextView>(R.id.catalogueNom).text = exo.nom.orEmpty()
 
             val kcalBadge = card.findViewById<TextView>(R.id.catalogueKcalBadge)
-            exo.kcalReference30min?.let {
-                kcalBadge.text = "≈ ${it.toInt()} kcal / 30 min"
+            if (exo.kcalReference30min > 0) {
+                kcalBadge.text = "≈ ${exo.kcalReference30min.toInt()} kcal / 30 min"
                 kcalBadge.visibility = View.VISIBLE
             }
 

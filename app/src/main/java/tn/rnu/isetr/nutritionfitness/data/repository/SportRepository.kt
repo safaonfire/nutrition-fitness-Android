@@ -29,13 +29,7 @@ class SportRepository(private val api: ApiService) {
                 niveau = niveau?.takeIf { it.isNotBlank() && it != NIVEAU_TOUS }
             )
             if (response.isSuccessful) {
-                Resource.Success(
-                    JsonTreeParsers.listFromBody(
-                        response.body(),
-                        JsonTreeParsers.listTypeOf(ExerciceCatalogueDto::class.java),
-                        "exercices", "contenu", "liste"
-                    )
-                )
+                Resource.Success(response.body() ?: emptyList())
             } else {
                 NetworkErrorParser.toHttpError(response, "Impossible de charger le catalogue d'exercices.")
             }
