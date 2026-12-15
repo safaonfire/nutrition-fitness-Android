@@ -98,25 +98,28 @@ class HistoriqueFragment : Fragment() {
     }
 
     private fun bindSections(h: HistoriqueBundle) {
+        // ── Pesées ────────────────────────────────────────────────────────────
         bindSimpleSection(R.id.histPoidsCard, R.id.histPoidsContainer, h.poids.size) { container ->
             h.poids.forEach { entree ->
-                container.addView(line("${SportUiHelpers.formatDateTime(entree.date)} · ${entree.poids ?: "—"} kg" +
-                    (entree.note?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: "")))
-            }
-        }
-        bindSimpleSection(R.id.histObjectifsCard, R.id.histObjectifsContainer, h.changementsObjectif.size) { container ->
-            h.changementsObjectif.forEach { ch ->
                 container.addView(line(
-                    "${SportUiHelpers.formatDateTime(ch.date)} : ${labelObjectif(ch.ancien)} → ${labelObjectif(ch.nouveau)}"
+                    "${SportUiHelpers.formatDateTime(entree.date)} · ${entree.poids ?: "—"} kg" +
+                    (entree.note?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: "")
                 ))
             }
         }
-        bindSimpleSection(R.id.histActivitesCard, R.id.histActivitesContainer, h.activites.size) { container ->
-            h.activites.forEach { a ->
-                val titre = listOfNotNull(a.exerciceNom, a.nom).firstOrNull { it.isNotBlank() } ?: "Activité"
-                container.addView(line(
-                    "${SportUiHelpers.formatDateTime(a.date)} · $titre · ${a.dureeMinutes ?: 0} min · " +
-                        "${a.calories?.toInt() ?: 0} kcal"
+
+        // ── Objectifs — toujours visible, affiche chaque changement ou "Aucun changement" ──
+        val objectifsCard = requireView().findViewById<View>(R.id.histObjectifsCard)
+        val objectifsContainer = requireView().findViewById<LinearLayout>(R.id.histObjectifsContainer)
+        objectifsCard.visibility = View.VISIBLE
+        objectifsContainer.removeAllViews()
+        if (h.changementsObjectif.isEmpty()) {
+            objectifsContainer.addView(line("Aucun changement d'objectif sur cette période."))
+        } else {
+            h.changementsObjectif.forEach { ch ->
+                objectifsContainer.addView(line(
+                    "${SportUiHelpers.formatDateTime(ch.date)} : " +
+                    "${labelObjectif(ch.ancien)} → ${labelObjectif(ch.nouveau)}"
                 ))
             }
         }
@@ -135,8 +138,7 @@ class HistoriqueFragment : Fragment() {
     private fun clearSections() {
         listOf(
             R.id.histPoidsCard to R.id.histPoidsContainer,
-            R.id.histObjectifsCard to R.id.histObjectifsContainer,
-            R.id.histActivitesCard to R.id.histActivitesContainer
+            R.id.histObjectifsCard to R.id.histObjectifsContainer
         ).forEach { (cardId, containerId) ->
             requireView().findViewById<View>(cardId).visibility = View.GONE
             requireView().findViewById<LinearLayout>(containerId).removeAllViews()

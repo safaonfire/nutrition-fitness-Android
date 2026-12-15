@@ -96,19 +96,6 @@
                     android:orientation="vertical"/>
             </LinearLayout>
 
-            <!-- Section activités -->
-            <LinearLayout android:id="@+id/histActivitesCard"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:background="@drawable/card_white_rounded"
-                android:padding="16dp" android:layout_marginBottom="14dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Activités sportives" android:textSize="16sp"
-                    android:textStyle="bold" android:textColor="#194130" android:paddingBottom="8dp"/>
-                <LinearLayout android:id="@+id/histActivitesContainer"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical"/>
-            </LinearLayout>
-
             <TextView android:id="@+id/histEmptyText"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="Pas encore de données sur cette période."
