@@ -116,11 +116,18 @@ class HistoriqueFragment : Fragment() {
         if (h.changementsObjectif.isEmpty()) {
             objectifsContainer.addView(line("Aucun changement d'objectif sur cette période."))
         } else {
-            h.changementsObjectif.forEach { ch ->
-                objectifsContainer.addView(line(
-                    "${SportUiHelpers.formatDateTime(ch.date)} : " +
-                    "${labelObjectif(ch.ancien)} → ${labelObjectif(ch.nouveau)}"
-                ))
+            val validChangements = h.changementsObjectif.filter {
+                !it.ancien.isNullOrBlank() || !it.nouveau.isNullOrBlank()
+            }
+            if (validChangements.isEmpty()) {
+                objectifsContainer.addView(line("Aucun changement d'objectif sur cette période."))
+            } else {
+                validChangements.forEach { ch ->
+                    objectifsContainer.addView(line(
+                        "${SportUiHelpers.formatDateTime(ch.date)} : " +
+                        "${labelObjectif(ch.ancien)} → ${labelObjectif(ch.nouveau)}"
+                    ))
+                }
             }
         }
     }
