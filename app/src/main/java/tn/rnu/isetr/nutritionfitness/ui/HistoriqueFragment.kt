@@ -14,7 +14,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import tn.rnu.isetr.nutritionfitness.HomeActivity
 import tn.rnu.isetr.nutritionfitness.NutriFitApplication
 import tn.rnu.isetr.nutritionfitness.R
 import tn.rnu.isetr.nutritionfitness.data.remote.HistoriqueBundle
@@ -65,9 +64,6 @@ class HistoriqueFragment : Fragment() {
                 SportUiHelpers.isoOrNull(debutInput), SportUiHelpers.isoOrNull(finInput)
             )
         }
-        view.findViewById<Button>(R.id.histOpenComparaisonBtn).setOnClickListener {
-            (activity as? HomeActivity)?.navigateToComparaison()
-        }
         view.findViewById<Button>(R.id.histErrorRetryBtn).setOnClickListener {
             progressViewModel.refreshHistorique(null, null)
         }
@@ -111,7 +107,7 @@ class HistoriqueFragment : Fragment() {
         bindSimpleSection(R.id.histObjectifsCard, R.id.histObjectifsContainer, h.changementsObjectif.size) { container ->
             h.changementsObjectif.forEach { ch ->
                 container.addView(line(
-                    "${SportUiHelpers.formatDateTime(ch.date)} : ${ch.ancien ?: "—"} → ${ch.nouveau ?: "—"}"
+                    "${SportUiHelpers.formatDateTime(ch.date)} : ${labelObjectif(ch.ancien)} → ${labelObjectif(ch.nouveau)}"
                 ))
             }
         }
@@ -145,6 +141,15 @@ class HistoriqueFragment : Fragment() {
             requireView().findViewById<View>(cardId).visibility = View.GONE
             requireView().findViewById<LinearLayout>(containerId).removeAllViews()
         }
+    }
+
+    private fun labelObjectif(code: String?): String = when (code?.lowercase()) {
+        "perdre_poids"        -> "Perdre du poids"
+        "gagne_poids"         -> "Prendre de la masse"
+        "maintenir_masse"     -> "Maintenir le poids"
+        "ameliorer_condition" -> "Améliorer ma condition"
+        null, ""              -> "—"
+        else                  -> code
     }
 
     private fun line(text: String): TextView = TextView(requireContext()).apply {

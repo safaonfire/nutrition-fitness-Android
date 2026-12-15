@@ -70,13 +70,6 @@
                     android:textColor="#FFFFFF" android:backgroundTint="#39795A"/>
             </LinearLayout>
 
-            <Button android:id="@+id/histOpenComparaisonBtn"
-                android:layout_width="match_parent" android:layout_height="46dp"
-                android:text="Comparer deux périodes"
-                android:textAllCaps="false" android:textSize="13sp"
-                android:textColor="#39795A" android:backgroundTint="#E8F5E9"
-                android:layout_marginBottom="14dp"/>
-
             <!-- Section poids -->
             <LinearLayout android:id="@+id/histPoidsCard"
                 android:layout_width="match_parent" android:layout_height="wrap_content"

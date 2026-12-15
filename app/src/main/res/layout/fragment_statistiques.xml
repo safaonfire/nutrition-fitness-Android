@@ -89,12 +89,6 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textColor="#B3261E" android:textSize="12sp"
                     android:paddingTop="6dp" android:visibility="gone"/>
-                <Button android:id="@+id/statsAddPoidsBtn"
-                    android:layout_width="match_parent" android:layout_height="44dp"
-                    android:text="+ Ajouter une pesée"
-                    android:textAllCaps="false" android:textSize="13sp"
-                    android:textColor="#FFFFFF" android:backgroundTint="#39795A"
-                    android:layout_marginTop="10dp"/>
             </LinearLayout>
 
             <!-- Courbe poids -->

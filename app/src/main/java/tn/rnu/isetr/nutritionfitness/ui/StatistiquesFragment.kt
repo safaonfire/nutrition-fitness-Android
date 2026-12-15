@@ -5,16 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import tn.rnu.isetr.nutritionfitness.NutriFitApplication
 import tn.rnu.isetr.nutritionfitness.R
 import tn.rnu.isetr.nutritionfitness.data.local.WeightLogEntity
-import tn.rnu.isetr.nutritionfitness.data.repository.SportRepository
 import tn.rnu.isetr.nutritionfitness.viewmodel.AuthViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.SportActionState
 import tn.rnu.isetr.nutritionfitness.viewmodel.StatistiquesViewModel
@@ -33,7 +30,6 @@ class StatistiquesFragment : Fragment() {
     private lateinit var errorState: View
     private lateinit var content: View
     private lateinit var emptyText: TextView
-    private lateinit var statusText: TextView
     private lateinit var b7: Button
     private lateinit var b30: Button
     private lateinit var b90: Button
@@ -50,7 +46,6 @@ class StatistiquesFragment : Fragment() {
         errorState   = view.findViewById(R.id.statsErrorState)
         content      = view.findViewById(R.id.statsScroll)
         emptyText    = view.findViewById(R.id.statsEmptyText)
-        statusText   = view.findViewById(R.id.statsStatusText)
         b7           = view.findViewById(R.id.statsJours7Btn)
         b30          = view.findViewById(R.id.statsJours30Btn)
         b90          = view.findViewById(R.id.statsJours90Btn)
@@ -61,9 +56,6 @@ class StatistiquesFragment : Fragment() {
 
         view.findViewById<Button>(R.id.statsErrorRetryBtn).setOnClickListener {
             statsViewModel.load(selectedJours)
-        }
-        view.findViewById<Button>(R.id.statsAddPoidsBtn).setOnClickListener {
-            showPoidsDialog()
         }
 
         // Attach observers BEFORE calling load() so no emission is missed
@@ -92,17 +84,7 @@ class StatistiquesFragment : Fragment() {
             }
         }
 
-        statsViewModel.poidsActionState.observe(viewLifecycleOwner) { state ->
-            when (state) {
-                is SportActionState.Error -> {
-                    statusText.text = state.message
-                    statusText.visibility = View.VISIBLE
-                    if (state.isUnauthorized) authViewModel.invalidateLocalSession()
-                    statsViewModel.clearPoidsActionState()
-                }
-                else -> Unit
-            }
-        }
+        statsViewModel.poidsActionState.observe(viewLifecycleOwner) { _ -> }
 
         // Load fresh data every time this fragment is created (replace() on each navigation)
         styleSelector(selectedJours)
@@ -152,48 +134,6 @@ class StatistiquesFragment : Fragment() {
         requireView().findViewById<WeightChartView>(R.id.statsWeightChart).setLogs(emptyList())
         requireView().findViewById<CaloriesBarChartView>(R.id.statsCaloriesChart)
             .setPoints(emptyList())
-    }
-
-    private fun showPoidsDialog() {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_poids_form, null)
-        val dialog = AlertDialog.Builder(requireContext()).setView(dialogView).create()
-
-        val poidsInput = dialogView.findViewById<EditText>(R.id.poidsFormValueInput)
-        val dateInput  = dialogView.findViewById<EditText>(R.id.poidsFormDateInput)
-        val noteInput  = dialogView.findViewById<EditText>(R.id.poidsFormNoteInput)
-        val status     = dialogView.findViewById<TextView>(R.id.poidsFormStatus)
-        val submit     = dialogView.findViewById<Button>(R.id.poidsFormSubmitBtn)
-
-        SportUiHelpers.attachDatePicker(requireContext(), dateInput)
-        dateInput.tag = SportRepository.todayIso()
-        dateInput.setText(
-            java.time.LocalDate.now()
-                .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-        )
-
-        submit.setOnClickListener {
-            val poids = poidsInput.text.toString().replace(',', '.').toDoubleOrNull()
-            val dateIso = SportUiHelpers.isoOrNull(dateInput) ?: SportRepository.todayIso()
-            when {
-                poids == null || poids !in 20.0..400.0 -> {
-                    status.text = "Poids invalide (20–400 kg)."
-                    status.visibility = View.VISIBLE
-                }
-                dateIso > SportRepository.todayIso() -> {
-                    status.text = "La date ne peut pas être dans le futur."
-                    status.visibility = View.VISIBLE
-                }
-                else -> {
-                    status.visibility = View.GONE
-                    statsViewModel.addPoids(
-                        poids, dateIso,
-                        noteInput.text.toString().trim().ifBlank { null }
-                    )
-                    dialog.dismiss()
-                }
-            }
-        }
-        dialog.show()
     }
 
     private fun showView(target: View) {
