@@ -72,9 +72,6 @@ class HistoriqueFragment : Fragment() {
             progressViewModel.refreshHistorique(null, null)
         }
 
-        // Always fetch fresh on every view creation (fragment replaced on each navigation)
-        progressViewModel.refreshHistorique(null, null)
-
         progressViewModel.historiqueState.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is HistoriqueUiState.Loading -> showView(loadingState)
@@ -99,6 +96,9 @@ class HistoriqueFragment : Fragment() {
                 }
             }
         }
+
+        // Load AFTER observer is attached so no emission is missed
+        progressViewModel.refreshHistorique(null, null)
     }
 
     private fun bindSections(h: HistoriqueBundle) {

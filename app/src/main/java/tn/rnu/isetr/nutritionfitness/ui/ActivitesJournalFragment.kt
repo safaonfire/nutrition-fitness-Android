@@ -77,9 +77,6 @@ class ActivitesJournalFragment : Fragment() {
             activitesViewModel.refresh(null, null)
         }
 
-        // Always fetch fresh on every view creation (fragment replaced on each navigation)
-        activitesViewModel.refresh(null, null)
-
         activitesViewModel.journalState.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is JournalUiState.Loading -> showView(loadingState)
@@ -106,7 +103,6 @@ class ActivitesJournalFragment : Fragment() {
             }
         }
 
-        // Statut des écritures hors dialogue (suppression notamment)
         activitesViewModel.actionState.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is SportActionState.Success -> {
@@ -123,6 +119,9 @@ class ActivitesJournalFragment : Fragment() {
                 else -> Unit
             }
         }
+
+        // Load AFTER observers are attached so no emission is missed
+        activitesViewModel.refresh(null, null)
     }
 
     private fun applyFilter() {

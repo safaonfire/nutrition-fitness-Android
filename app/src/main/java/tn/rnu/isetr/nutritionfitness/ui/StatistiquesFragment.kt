@@ -75,8 +75,6 @@ class StatistiquesFragment : Fragment() {
         }
 
         styleSelector(b7, b30, b90, 7)
-        // Always load fresh on every view creation (fragment replaced on each navigation)
-        statsViewModel.load(7)
 
         statsViewModel.state.observe(viewLifecycleOwner) { state ->
             when (state) {
@@ -114,7 +112,9 @@ class StatistiquesFragment : Fragment() {
                 else -> Unit
             }
         }
-    }
+
+        // Load AFTER observers are attached so no emission is missed
+        statsViewModel.load(selectedJours)
 
     private fun bindStats(
         stats: tn.rnu.isetr.nutritionfitness.data.remote.StatistiquesBundle,
