@@ -46,17 +46,27 @@ object RetrofitClient {
 
     private val lenientDoubleDeserializer = JsonDeserializer<Double?> { json: JsonElement, _: Type, _: JsonDeserializationContext ->
         if (json.isJsonNull) null
-        else {
-            val raw = json.asString?.trim().orEmpty()
-            if (raw.isEmpty()) null else raw.toDoubleOrNull()
+        else try {
+            json.asDouble
+        } catch (_: Exception) {
+            try {
+                json.asString.trim().toDoubleOrNull()
+            } catch (_: Exception) {
+                null
+            }
         }
     }
 
     private val lenientIntDeserializer = JsonDeserializer<Int?> { json: JsonElement, _: Type, _: JsonDeserializationContext ->
         if (json.isJsonNull) null
-        else {
-            val raw = json.asString?.trim().orEmpty()
-            if (raw.isEmpty()) null else raw.toIntOrNull()
+        else try {
+            json.asInt
+        } catch (_: Exception) {
+            try {
+                json.asString.trim().toIntOrNull()
+            } catch (_: Exception) {
+                null
+            }
         }
     }
 
