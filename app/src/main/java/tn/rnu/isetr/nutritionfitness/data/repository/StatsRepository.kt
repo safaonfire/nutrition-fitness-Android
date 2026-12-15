@@ -109,13 +109,17 @@ class StatsRepository(private val api: ApiService) {
         if (root == null || !root.isJsonObject) return HistoriqueBundle()
         val obj: JsonObject = root.asJsonObject
 
+        // Log raw JSON to help debug field name mismatches
+        android.util.Log.d("HISTORIQUE_RAW", obj.toString())
+
         return HistoriqueBundle(
             poids = JsonTreeParsers.parseList(
                 JsonTreeParsers.pick(obj, "poids", "pesees", "historiquePoids"),
                 JsonTreeParsers.listTypeOf(HistoriquePoidsEntree::class.java)
             ),
             changementsObjectif = JsonTreeParsers.parseList(
-                JsonTreeParsers.pick(obj, "changementsObjectif", "objectifs", "changements"),
+                JsonTreeParsers.pick(obj, "changementsObjectif", "objectifs", "changements",
+                    "historiquelObjectif", "historiqueObjectif", "objectifChangements"),
                 JsonTreeParsers.listTypeOf(ChangementObjectifDto::class.java)
             ),
             activites = JsonTreeParsers.parseList(

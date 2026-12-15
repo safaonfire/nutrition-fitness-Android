@@ -95,7 +95,9 @@ data class HistoriquePoidsEntree(
 
 data class ChangementObjectifDto(
     val date: LocalDateTime? = null,
+    @com.google.gson.annotations.SerializedName(value = "ancien", alternate = ["ancienObjectif", "objectifPrecedent", "objectifAvant", "before", "previous"])
     val ancien: String? = null,
+    @com.google.gson.annotations.SerializedName(value = "nouveau", alternate = ["nouvelObjectif", "nouvelObjectif", "objectifNouveau", "objectifApres", "after", "next", "current"])
     val nouveau: String? = null
 )
 
