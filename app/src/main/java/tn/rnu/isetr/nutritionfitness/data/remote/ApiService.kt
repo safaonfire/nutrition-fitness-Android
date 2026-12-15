@@ -1,5 +1,6 @@
 package tn.rnu.isetr.nutritionfitness.data.remote
 
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.Body
@@ -88,44 +89,44 @@ interface ApiService {
     suspend fun getExercices(
         @Query("search") search: String? = null,
         @Query("niveau") niveau: String? = null
-    ): Response<JsonObject>
+    ): Response<JsonElement>
 
     // US20 — journal personnel d'activités
     @POST("api/clients/activites")
-    suspend fun addActivite(@Body request: ActiviteRequest): Response<JsonObject>
+    suspend fun addActivite(@Body request: ActiviteRequest): Response<JsonElement>
 
     @PUT("api/clients/activites/{id}")
-    suspend fun updateActivite(@Path("id") id: Int, @Body request: ActiviteRequest): Response<JsonObject>
+    suspend fun updateActivite(@Path("id") id: Int, @Body request: ActiviteRequest): Response<JsonElement>
 
     @DELETE("api/clients/activites/{id}")
-    suspend fun deleteActivite(@Path("id") id: Int): Response<JsonObject>
+    suspend fun deleteActivite(@Path("id") id: Int): Response<JsonElement>
 
     // US22 — historique sportif filtrable par période
     @GET("api/clients/activites")
     suspend fun getActivites(
         @Query("debut") debut: String? = null,
         @Query("fin") fin: String? = null
-    ): Response<JsonObject>
+    ): Response<JsonElement>
 
     // US37 — saisie de poids + statistiques
     @POST("api/clients/poids")
-    suspend fun addPoids(@Body request: PoidsRequest): Response<JsonObject>
+    suspend fun addPoids(@Body request: PoidsRequest): Response<JsonElement>
 
     @GET("api/clients/statistiques/poids")
-    suspend fun getStatistiquesPoids(@Query("jours") jours: Int): Response<JsonObject>
+    suspend fun getStatistiquesPoids(@Query("jours") jours: Int): Response<JsonElement>
 
     @GET("api/clients/statistiques/calories")
-    suspend fun getStatistiquesCalories(@Query("jours") jours: Int): Response<JsonObject>
+    suspend fun getStatistiquesCalories(@Query("jours") jours: Int): Response<JsonElement>
 
     @GET("api/clients/statistiques")
-    suspend fun getStatistiques(@Query("jours") jours: Int): Response<JsonObject>
+    suspend fun getStatistiques(@Query("jours") jours: Int): Response<JsonElement>
 
     // US38 — historique consolidé + comparaison de deux périodes
     @GET("api/clients/historique")
     suspend fun getHistorique(
         @Query("debut") debut: String? = null,
         @Query("fin") fin: String? = null
-    ): Response<JsonObject>
+    ): Response<JsonElement>
 
     @GET("api/clients/progres/comparaison")
     suspend fun getComparaison(
@@ -133,5 +134,5 @@ interface ApiService {
         @Query("p1fin") p1fin: String,
         @Query("p2debut") p2debut: String,
         @Query("p2fin") p2fin: String
-    ): Response<JsonObject>
+    ): Response<JsonElement>
 }
