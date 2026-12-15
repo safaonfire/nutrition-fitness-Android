@@ -16,15 +16,10 @@ import tn.rnu.isetr.nutritionfitness.R
 import tn.rnu.isetr.nutritionfitness.data.local.WeightLogEntity
 import tn.rnu.isetr.nutritionfitness.data.repository.SportRepository
 import tn.rnu.isetr.nutritionfitness.viewmodel.AuthViewModel
+import tn.rnu.isetr.nutritionfitness.viewmodel.SportActionState
 import tn.rnu.isetr.nutritionfitness.viewmodel.StatistiquesViewModel
 import tn.rnu.isetr.nutritionfitness.viewmodel.StatsUiState
-import tn.rnu.isetr.nutritionfitness.viewmodel.SportActionState
 
-/**
- * US37 — Statistiques : un seul appel GET /api/clients/statistiques?jours=
- * ramène objectif, poids actuel, courbe (kg) et barres (kcal) ;
- * sélecteur 7 / 30 / 90 jours ; saisie de poids POST /api/clients/poids (201).
- */
 class StatistiquesFragment : Fragment() {
 
     private val statsViewModel: StatistiquesViewModel by activityViewModels {
@@ -39,6 +34,9 @@ class StatistiquesFragment : Fragment() {
     private lateinit var content: View
     private lateinit var emptyText: TextView
     private lateinit var statusText: TextView
+    private lateinit var b7: Button
+    private lateinit var b30: Button
+    private lateinit var b90: Button
     private var selectedJours: Int = 7
 
     override fun onCreateView(
@@ -53,29 +51,22 @@ class StatistiquesFragment : Fragment() {
         content      = view.findViewById(R.id.statsScroll)
         emptyText    = view.findViewById(R.id.statsEmptyText)
         statusText   = view.findViewById(R.id.statsStatusText)
+        b7           = view.findViewById(R.id.statsJours7Btn)
+        b30          = view.findViewById(R.id.statsJours30Btn)
+        b90          = view.findViewById(R.id.statsJours90Btn)
 
-        val b7  = view.findViewById<Button>(R.id.statsJours7Btn)
-        val b30 = view.findViewById<Button>(R.id.statsJours30Btn)
-        val b90 = view.findViewById<Button>(R.id.statsJours90Btn)
-
-        fun select(jours: Int) {
-            selectedJours = jours
-            styleSelector(b7, b30, b90, jours)
-            statsViewModel.load(jours)
-        }
-        b7.setOnClickListener  { select(7) }
-        b30.setOnClickListener { select(30) }
-        b90.setOnClickListener { select(90) }
+        b7.setOnClickListener  { selectJours(7) }
+        b30.setOnClickListener { selectJours(30) }
+        b90.setOnClickListener { selectJours(90) }
 
         view.findViewById<Button>(R.id.statsErrorRetryBtn).setOnClickListener {
-            statsViewModel.load()
+            statsViewModel.load(selectedJours)
         }
         view.findViewById<Button>(R.id.statsAddPoidsBtn).setOnClickListener {
             showPoidsDialog()
         }
 
-        styleSelector(b7, b30, b90, 7)
-
+        // Attach observers BEFORE calling load() so no emission is missed
         statsViewModel.state.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is StatsUiState.Loading -> showView(loadingState)
@@ -113,8 +104,28 @@ class StatistiquesFragment : Fragment() {
             }
         }
 
-        // Load AFTER observers are attached so no emission is missed
+        // Load fresh data every time this fragment is created (replace() on each navigation)
+        styleSelector(selectedJours)
         statsViewModel.load(selectedJours)
+    }
+
+    private fun selectJours(jours: Int) {
+        selectedJours = jours
+        styleSelector(jours)
+        statsViewModel.load(jours)
+    }
+
+    private fun styleSelector(jours: Int) {
+        fun Button.style(active: Boolean) {
+            backgroundTintList = android.content.res.ColorStateList.valueOf(
+                if (active) 0xFF39795A.toInt() else 0xFFE8F5E9.toInt()
+            )
+            setTextColor(if (active) 0xFFFFFFFF.toInt() else 0xFF39795A.toInt())
+        }
+        b7.style(jours == 7)
+        b30.style(jours == 30)
+        b90.style(jours == 90)
+    }
 
     private fun bindStats(
         stats: tn.rnu.isetr.nutritionfitness.data.remote.StatistiquesBundle,
@@ -128,14 +139,11 @@ class StatistiquesFragment : Fragment() {
             "Période : $jours jours · Minutes sportives : ${stats.totalMinutes ?: 0} · " +
             "Calories dépensées : ${stats.totalCalories ?: 0} kcal"
 
-        // Courbe poids (kg) : réutilise le graphique existant
         val poidsLogs = stats.courbePoids
             .filter { it.poids != null && it.date != null }
             .sortedByDescending { it.date }
             .map { WeightLogEntity(userEmail = "", weightKg = it.poids!!, dateIso = it.date.toString()) }
         requireView().findViewById<WeightChartView>(R.id.statsWeightChart).setLogs(poidsLogs)
-
-        // Barres calories (kcal)
         requireView().findViewById<CaloriesBarChartView>(R.id.statsCaloriesChart)
             .setPoints(stats.barresCalories)
     }
@@ -144,18 +152,6 @@ class StatistiquesFragment : Fragment() {
         requireView().findViewById<WeightChartView>(R.id.statsWeightChart).setLogs(emptyList())
         requireView().findViewById<CaloriesBarChartView>(R.id.statsCaloriesChart)
             .setPoints(emptyList())
-    }
-
-    private fun styleSelector(b7: Button, b30: Button, b90: Button, jours: Int) {
-        fun Button.style(active: Boolean) {
-            backgroundTintList = android.content.res.ColorStateList.valueOf(
-                if (active) 0xFF39795A.toInt() else 0xFFE8F5E9.toInt()
-            )
-            setTextColor(if (active) 0xFFFFFFFF.toInt() else 0xFF39795A.toInt())
-        }
-        b7.style(jours == 7)
-        b30.style(jours == 30)
-        b90.style(jours == 90)
     }
 
     private fun showPoidsDialog() {
@@ -189,7 +185,10 @@ class StatistiquesFragment : Fragment() {
                 }
                 else -> {
                     status.visibility = View.GONE
-                    statsViewModel.addPoids(poids, dateIso, noteInput.text.toString().trim().ifBlank { null })
+                    statsViewModel.addPoids(
+                        poids, dateIso,
+                        noteInput.text.toString().trim().ifBlank { null }
+                    )
                     dialog.dismiss()
                 }
             }
@@ -200,6 +199,6 @@ class StatistiquesFragment : Fragment() {
     private fun showView(target: View) {
         loadingState.visibility = if (target == loadingState) View.VISIBLE else View.GONE
         errorState.visibility   = if (target == errorState)   View.VISIBLE else View.GONE
-        content.visibility     = if (target == content)     View.VISIBLE else View.GONE
+        content.visibility      = if (target == content)      View.VISIBLE else View.GONE
     }
 }
