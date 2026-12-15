@@ -49,6 +49,13 @@ class ActivitesJournalFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View = inflater.inflate(R.layout.fragment_activites_journal, container, false)
 
+    override fun onResume() {
+        super.onResume()
+        // Rafraîchit le journal à chaque retour sur l'écran (ex: après enregistrement
+        // d'une activité depuis la bibliothèque d'exercices).
+        activitesViewModel.refresh(null, null)
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
