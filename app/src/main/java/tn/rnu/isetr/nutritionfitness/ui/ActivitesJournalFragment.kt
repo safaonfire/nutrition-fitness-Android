@@ -12,6 +12,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import tn.rnu.isetr.nutritionfitness.HomeActivity
 import tn.rnu.isetr.nutritionfitness.NutriFitApplication
 import tn.rnu.isetr.nutritionfitness.R
 import tn.rnu.isetr.nutritionfitness.data.remote.ActiviteDto
@@ -64,7 +65,7 @@ class ActivitesJournalFragment : Fragment() {
         SportUiHelpers.attachDatePicker(requireContext(), finInput)
 
         view.findViewById<Button>(R.id.actAddBtn).setOnClickListener {
-            SportUiHelpers.showActiviteForm(this, activitesViewModel)
+            (activity as? HomeActivity)?.navigateToExercices()
         }
         view.findViewById<Button>(R.id.actFilterBtn).setOnClickListener { applyFilter() }
         view.findViewById<Button>(R.id.actFilterResetBtn).setOnClickListener {
