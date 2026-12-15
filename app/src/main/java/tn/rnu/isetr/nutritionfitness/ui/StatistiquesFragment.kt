@@ -45,12 +45,6 @@ class StatistiquesFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View = inflater.inflate(R.layout.fragment_statistiques, container, false)
 
-    override fun onResume() {
-        super.onResume()
-        // Rafraîchit les stats à chaque retour sur l'écran (ex: après ajout d'activité ou de pesée)
-        statsViewModel.load(selectedJours)
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -81,6 +75,7 @@ class StatistiquesFragment : Fragment() {
         }
 
         styleSelector(b7, b30, b90, 7)
+        // Always load fresh on every view creation (fragment replaced on each navigation)
         statsViewModel.load(7)
 
         statsViewModel.state.observe(viewLifecycleOwner) { state ->
