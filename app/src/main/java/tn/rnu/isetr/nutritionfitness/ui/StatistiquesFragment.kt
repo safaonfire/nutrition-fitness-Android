@@ -39,10 +39,17 @@ class StatistiquesFragment : Fragment() {
     private lateinit var content: View
     private lateinit var emptyText: TextView
     private lateinit var statusText: TextView
+    private var selectedJours: Int = 7
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View = inflater.inflate(R.layout.fragment_statistiques, container, false)
+
+    override fun onResume() {
+        super.onResume()
+        // Rafraîchit les stats à chaque retour sur l'écran (ex: après ajout d'activité ou de pesée)
+        statsViewModel.load(selectedJours)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -58,6 +65,7 @@ class StatistiquesFragment : Fragment() {
         val b90 = view.findViewById<Button>(R.id.statsJours90Btn)
 
         fun select(jours: Int) {
+            selectedJours = jours
             styleSelector(b7, b30, b90, jours)
             statsViewModel.load(jours)
         }
