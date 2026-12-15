@@ -215,7 +215,8 @@ class StatistiquesViewModel(private val repository: StatsRepository) : ViewModel
             _state.value = when (val r = repository.fetchStatistiques(jours)) {
                 is Resource.Success -> {
                     val s = r.data
-                    if (s.courbePoids.isEmpty() && s.barresCalories.isEmpty() && s.totalCalories == null) {
+                    if (s.courbePoids.isEmpty() && s.barresCalories.isEmpty()
+                        && (s.totalCalories ?: 0) == 0 && (s.totalMinutes ?: 0) == 0) {
                         StatsUiState.Empty(jours)
                     } else {
                         StatsUiState.Ready(s, jours)

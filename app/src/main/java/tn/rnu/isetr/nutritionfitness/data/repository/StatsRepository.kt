@@ -57,18 +57,33 @@ class StatsRepository(private val api: ApiService) {
         val obj: JsonObject = root.asJsonObject
 
         return StatistiquesBundle(
-            objectif = JsonTreeParsers.pickString(obj, "objectif"),
-            poidsActuel = JsonTreeParsers.pickDouble(obj, "poidsActuel", "poidsCourant", "poidsActuelKg"),
+            objectif = JsonTreeParsers.pickString(obj,
+                "objectif"),
+            poidsActuel = JsonTreeParsers.pickDouble(obj,
+                "poidsActuel", "poidsCourant", "poidsActuelKg"),
             courbePoids = JsonTreeParsers.parseList(
-                JsonTreeParsers.pick(obj, "courbePoids", "courbe", "pointsPoids", "poids", "pesees"),
+                JsonTreeParsers.pick(obj,
+                    "courbePoids", "courbe", "pointsPoids", "poids", "pesees"),
                 JsonTreeParsers.listTypeOf(PoidsPointDto::class.java)
             ),
             barresCalories = JsonTreeParsers.parseList(
-                JsonTreeParsers.pick(obj, "barresCalories", "barres", "pointsCalories", "calories"),
+                JsonTreeParsers.pick(obj,
+                    // backend real names first
+                    "caloriesDepenseesParJour", "caloriesParJour",
+                    // fallbacks
+                    "barresCalories", "barres", "pointsCalories", "calories"),
                 JsonTreeParsers.listTypeOf(CaloriesPointDto::class.java)
             ),
-            totalMinutes = JsonTreeParsers.pickInt(obj, "totalMinutes", "minutesTotales"),
-            totalCalories = JsonTreeParsers.pickInt(obj, "totalCalories", "caloriesTotales")
+            totalMinutes = JsonTreeParsers.pickInt(obj,
+                // backend real names first
+                "minutesSportives", "minutesTotales",
+                // fallbacks
+                "totalMinutes"),
+            totalCalories = JsonTreeParsers.pickInt(obj,
+                // backend real names first
+                "caloriesDepenseesTotal", "caloriesTotales",
+                // fallbacks
+                "totalCalories")
         )
     }
 

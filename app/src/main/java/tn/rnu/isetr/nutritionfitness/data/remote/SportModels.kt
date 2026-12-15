@@ -69,6 +69,7 @@ data class PoidsPointDto(
 
 data class CaloriesPointDto(
     val date: LocalDateTime? = null,
+    @SerializedName(value = "calories", alternate = ["caloriesDepensees", "kcal", "valeur"])
     val calories: Double? = null
 )
 
