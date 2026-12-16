@@ -23,6 +23,8 @@ import tn.rnu.isetr.nutritionfitness.ui.ConversationsFragment
 import tn.rnu.isetr.nutritionfitness.ui.ComparaisonFragment
 import tn.rnu.isetr.nutritionfitness.ui.ExercicesCatalogueFragment
 import tn.rnu.isetr.nutritionfitness.ui.ActivitesJournalFragment
+import tn.rnu.isetr.nutritionfitness.ui.AnalyzeFoodFragment
+import tn.rnu.isetr.nutritionfitness.ui.ScanHistoryFragment
 import tn.rnu.isetr.nutritionfitness.ui.StatistiquesFragment
 import tn.rnu.isetr.nutritionfitness.ui.HistoriqueFragment
 import tn.rnu.isetr.nutritionfitness.ui.HealthTrackingFragment
@@ -115,6 +117,14 @@ class HomeActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.menuItemNutritionPlan).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
             navigateToNutritionPlan()
+        }
+        findViewById<LinearLayout>(R.id.menuItemAnalyzeFood).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToAnalyzeFood()
+        }
+        findViewById<LinearLayout>(R.id.menuItemScanHistory).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            navigateToScanHistory()
         }
         findViewById<LinearLayout>(R.id.menuItemSeances).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -247,6 +257,14 @@ class HomeActivity : AppCompatActivity() {
 
     fun navigateToNutritionPlan() {
         showFragment(PlanNutritionnelFragment())
+    }
+
+    fun navigateToAnalyzeFood() {
+        showFragment(AnalyzeFoodFragment())
+    }
+
+    fun navigateToScanHistory() {
+        showFragment(ScanHistoryFragment())
     }
 
     fun navigateToSeances() {

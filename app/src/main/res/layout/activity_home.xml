@@ -197,6 +197,67 @@
             android:background="#E0E0E0"
             android:layout_marginTop="4dp"/>
 
+        <!-- Scanner un repas (analyse IA d'une photo de la galerie) -->
+        <LinearLayout
+            android:id="@+id/menuItemAnalyzeFood"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_logo_nutrifit"
+                android:tint="#7BC142"
+                android:contentDescription="Scanner un repas"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Scanner mon repas (IA)"
+                android:textColor="#2D5A27"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"/>
+        </LinearLayout>
+
+        <!-- Historique des scans IA -->
+        <LinearLayout
+            android:id="@+id/menuItemScanHistory"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="32dp"
+            android:paddingEnd="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🗂️  Historique des scans"
+                android:textColor="#59665D"
+                android:textSize="14sp"
+                android:paddingStart="4dp"/>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0"
+            android:layout_marginTop="4dp"/>
+
         <!-- Mes Séances (assignées par le coach) -->
         <LinearLayout
             android:id="@+id/menuItemSeances"

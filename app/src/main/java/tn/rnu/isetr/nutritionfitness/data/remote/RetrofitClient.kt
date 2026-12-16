@@ -1,5 +1,4 @@
 package tn.rnu.isetr.nutritionfitness.data.remote
-
 import android.content.Context
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializationContext
@@ -19,16 +18,13 @@ import java.lang.reflect.Type
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
-
 object RetrofitClient {
     // Android Emulator -> host computer. For a physical phone, replace with your PC's LAN IP.
     private const val BASE_URL = "http://10.0.2.2:8081/"
     const val COOKIE_SESSION_MARKER = "COOKIE_SESSION"
-
     private lateinit var cookieJar: PersistentCookieJar
     private lateinit var sessionPreferences: SessionPreferences
     private var initialized = false
-
     @Synchronized
     fun init(context: Context) {
         if (initialized) return
@@ -37,7 +33,6 @@ object RetrofitClient {
         sessionPreferences = SessionPreferences(appContext)
         initialized = true
     }
-
     fun clearCookies() {
         if (::cookieJar.isInitialized) {
             cookieJar.clear()

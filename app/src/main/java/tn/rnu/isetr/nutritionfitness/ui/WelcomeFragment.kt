@@ -36,6 +36,8 @@ class WelcomeFragment : Fragment() {
         val welcomeText = view.findViewById<TextView>(R.id.welcomeText)
         val objectifBadge = view.findViewById<TextView>(R.id.welcomeObjectifBadge)
         val openPlanBtn = view.findViewById<Button>(R.id.welcomeOpenPlanBtn)
+        val scanFoodBtn = view.findViewById<Button>(R.id.welcomeScanFoodBtn)
+        val scanHistoryBtn = view.findViewById<Button>(R.id.welcomeScanHistoryBtn)
         val summaryCard = view.findViewById<LinearLayout>(R.id.welcomeSummaryCard)
         val bmiText = view.findViewById<TextView>(R.id.welcomeBmiText)
         val bmiBadge = view.findViewById<TextView>(R.id.welcomeBmiBadge)
@@ -64,6 +66,14 @@ class WelcomeFragment : Fragment() {
 
         openPlanBtn.setOnClickListener {
             (activity as? HomeActivity)?.navigateToNutritionPlan()
+        }
+
+        scanFoodBtn.setOnClickListener {
+            (activity as? HomeActivity)?.navigateToAnalyzeFood()
+        }
+
+        scanHistoryBtn.setOnClickListener {
+            (activity as? HomeActivity)?.navigateToScanHistory()
         }
 
         healthViewModel.healthSummary.observe(viewLifecycleOwner) { summary ->

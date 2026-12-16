@@ -3,10 +3,12 @@ package tn.rnu.isetr.nutritionfitness.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.FoodAnalysisRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.ScanRepasRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.SeanceRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.SportRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.StatsRepository
@@ -19,6 +21,8 @@ class AppViewModelFactory(
     private val profileRepository: ProfileRepository,
     private val healthTrackingRepository: HealthTrackingRepository,
     private val nutritionPlanRepository: NutritionPlanRepository,
+    private val foodAnalysisRepository: FoodAnalysisRepository,
+    private val scanRepasRepository: ScanRepasRepository,
     private val messagingRepository: MessagingRepository,
     private val seanceRepository: SeanceRepository,
     private val sportRepository: SportRepository,
@@ -36,6 +40,10 @@ class AppViewModelFactory(
                 HealthViewModel(profileRepository, healthTrackingRepository) as T
             modelClass.isAssignableFrom(NutritionPlanViewModel::class.java) ->
                 NutritionPlanViewModel(nutritionPlanRepository) as T
+            modelClass.isAssignableFrom(FoodAnalysisViewModel::class.java) ->
+                FoodAnalysisViewModel(foodAnalysisRepository, scanRepasRepository) as T
+            modelClass.isAssignableFrom(ScanHistoryViewModel::class.java) ->
+                ScanHistoryViewModel(scanRepasRepository) as T
             modelClass.isAssignableFrom(MessagingViewModel::class.java) ->
                 MessagingViewModel(messagingRepository) as T
             modelClass.isAssignableFrom(SeanceViewModel::class.java) ->

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/card_white_rounded"
+    android:elevation="2dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/shThumb"
+        android:layout_width="86dp"
+        android:layout_height="86dp"
+        android:background="@drawable/bg_badge_soft"
+        android:contentDescription="Photo du repas scanné"
+        android:scaleType="centerCrop"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/shNom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#1A1A1A"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Chakchouka aux œufs"/>
+
+        <TextView
+            android:id="@+id/shDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#6B7280"
+            android:textSize="12sp"
+            tools:text="15 déc. 2026 · 16:42"/>
+
+        <TextView
+            android:id="@+id/shMacros"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#59665D"
+            android:textSize="12sp"
+            tools:text="425 kcal · 355 g · P 17,8 · G 18,5 · L 32,2"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/shDelete"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:contentDescription="Supprimer ce scan"
+        android:padding="10dp"
+        android:src="@android:drawable/ic_menu_delete"
+        android:tint="#B3261E"/>
+</LinearLayout>

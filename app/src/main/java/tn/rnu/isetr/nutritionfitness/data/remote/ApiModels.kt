@@ -208,3 +208,51 @@ data class ExerciceDto(
     val intensite: String? = null,          // faible | moderee | elevee
     val photo: String? = null
 ) : Serializable
+
+// ---------------------------------------------------------------------------
+// Analyse IA d'un repas depuis une photo (POST /api/client/analyze-food)
+// Réponse produite par le workflow n8n, clé "image" en multipart.
+// ---------------------------------------------------------------------------
+
+data class FoodAnalysisResponse(
+    val success: Boolean? = null,
+    val is_food: Boolean? = null,
+    val meal_name: String? = null,
+    val description: String? = null,
+    val estimated: Boolean? = null,
+    val confidence: Double? = null,
+    val total_weight_g: Double? = null,
+    val total_nutrition: FoodAnalysisTotals? = null,
+    val foods: List<FoodAnalysisItem> = emptyList(),
+    val possible_allergens: List<String> = emptyList(),
+    val uncertainties: List<String> = emptyList(),
+    val error: String? = null,
+    val message: String? = null
+)
+
+data class FoodAnalysisTotals(
+    val calories: Double? = null,
+    val protein_g: Double? = null,
+    val carbs_g: Double? = null,
+    val fat_g: Double? = null,
+    val fiber_g: Double? = null,
+    val sugar_g: Double? = null,
+    val saturated_fat_g: Double? = null,
+    val sodium_mg: Double? = null,
+    val cholesterol_mg: Double? = null
+)
+
+data class FoodAnalysisItem(
+    val name: String = "",
+    val estimated_weight_g: Double? = null,
+    val calories: Double? = null,
+    val protein_g: Double? = null,
+    val carbs_g: Double? = null,
+    val fat_g: Double? = null,
+    val fiber_g: Double? = null,
+    val sugar_g: Double? = null,
+    val saturated_fat_g: Double? = null,
+    val sodium_mg: Double? = null,
+    val cholesterol_mg: Double? = null,
+    val cooking_method: String? = null
+)

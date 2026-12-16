@@ -6,10 +6,12 @@ import tn.rnu.isetr.nutritionfitness.data.local.MessagingContactsStore
 import tn.rnu.isetr.nutritionfitness.data.local.SessionPreferences
 import tn.rnu.isetr.nutritionfitness.data.remote.RetrofitClient
 import tn.rnu.isetr.nutritionfitness.data.repository.AuthRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.FoodAnalysisRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.HealthTrackingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.MessagingRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.NutritionPlanRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.ProfileRepository
+import tn.rnu.isetr.nutritionfitness.data.repository.ScanRepasRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.SeanceRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.SportRepository
 import tn.rnu.isetr.nutritionfitness.data.repository.StatsRepository
@@ -47,6 +49,18 @@ class NutriFitApplication : Application() {
         )
     }
 
+    val foodAnalysisRepository: FoodAnalysisRepository by lazy {
+        FoodAnalysisRepository(api = RetrofitClient.api)
+    }
+
+    val scanRepasRepository: ScanRepasRepository by lazy {
+        ScanRepasRepository(
+            appContext = this,
+            scanRepasDao = database.scanRepasDao(),
+            profileRepository = profileRepository
+        )
+    }
+
     val messagingContactsStore: MessagingContactsStore by lazy {
         MessagingContactsStore(this, sessionPreferences)
     }
@@ -76,6 +90,8 @@ class NutriFitApplication : Application() {
             profileRepository = profileRepository,
             healthTrackingRepository = healthTrackingRepository,
             nutritionPlanRepository = nutritionPlanRepository,
+            foodAnalysisRepository = foodAnalysisRepository,
+            scanRepasRepository = scanRepasRepository,
             messagingRepository = messagingRepository,
             seanceRepository = seanceRepository,
             sportRepository = sportRepository,

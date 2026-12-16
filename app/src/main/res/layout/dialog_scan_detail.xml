@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:maxHeight="520dp"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/sdImage"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:adjustViewBounds="true"
+            android:background="@drawable/bg_badge_soft"
+            android:contentDescription="Photo du repas scanné"
+            android:padding="4dp"
+            android:scaleType="fitCenter"/>
+
+        <TextView
+            android:id="@+id/sdNom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="#2D5A27"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            tools:text="Chakchouka aux œufs"/>
+
+        <TextView
+            android:id="@+id/sdDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#7BC142"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="Scanné le 15 déc. 2026 à 16:42"/>
+
+        <TextView
+            android:id="@+id/sdTotaux"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_notes_card"
+            android:padding="12dp"
+            android:textColor="#2D5A27"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="612 kcal · 460 g&#10;Protéines 52 g · Glucides 38 g · Lipides 21 g · Fibres 9 g"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Description"
+            android:textColor="#2D5A27"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/sdDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            tools:text="Plat traditionnel composé d'œufs pochés dans une sauce…"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="🥗 Aliments détectés"
+            android:textColor="#2D5A27"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <LinearLayout
+            android:id="@+id/sdFoodsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"/>
+
+        <Button
+            android:id="@+id/sdCloseBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#2D5A27"
+            android:text="Fermer"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"/>
+    </LinearLayout>
+</ScrollView>

@@ -80,6 +80,31 @@
             android:textSize="16sp"
             android:textStyle="bold"/>
 
+        <!-- Bouton secondaire : analyse IA d'un repas depuis la galerie -->
+        <Button
+            android:id="@+id/welcomeScanFoodBtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_button_secondary"
+            android:text="📷  Scanner mon repas (IA)"
+            android:textAllCaps="false"
+            android:textColor="#2D5A27"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <!-- Bouton tertiaire : historique des scans -->
+        <Button
+            android:id="@+id/welcomeScanHistoryBtn"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@android:color/transparent"
+            android:text="🗂️  Historique de mes scans"
+            android:textAllCaps="false"
+            android:textColor="#6B7280"
+            android:textSize="13sp"/>
+
         <!-- Carte Bilan Santé & Nutrition dynamique -->
         <LinearLayout
             android:id="@+id/welcomeSummaryCard"

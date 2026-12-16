@@ -2,13 +2,16 @@ package tn.rnu.isetr.nutritionfitness.data.remote
 
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.HTTP
+import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -136,4 +139,14 @@ interface ApiService {
         @Query("p2debut") p2debut: String,
         @Query("p2fin") p2fin: String
     ): Response<JsonElement>
+
+    /**
+     * Analyse IA d'un repas : envoie une photo (depuis la galerie) au backend,
+     * qui la transmet au workflow n8n et renvoie le JSON nutritionnel.
+     */
+    @Multipart
+    @POST("api/client/analyze-food")
+    suspend fun analyzeFood(
+        @Part image: MultipartBody.Part
+    ): Response<FoodAnalysisResponse>
 }
